@@ -1,0 +1,41 @@
+"""Select the learner implementation by default; never silently grade the answer key."""
+import importlib
+import importlib.util
+import os
+import sys
+from pathlib import Path
+import pytest
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+TARGET = os.environ.get("LAB_TARGET", "starter").strip().lower()
+if TARGET not in {"starter", "solution"}:
+    raise pytest.UsageError("LAB_TARGET must be starter or solution")
+CODE = ROOT / ("src/template.py" if TARGET == "starter" else "supporter/solution.py")
+if not CODE.is_file():
+    raise pytest.UsageError("Reference solution is available only in the separate supporter pack")
+
+@pytest.fixture(scope="session")
+def lab():
+    spec = importlib.util.spec_from_file_location("lab_implementation", CODE)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+@pytest.fixture(scope="session")
+def engine():
+    return importlib.import_module("pipeline_engine")
+
+
+def pytest_sessionstart(session):
+    checker_path = ROOT / "tools/check_frozen.py"
+    try:
+        spec = importlib.util.spec_from_file_location("release_integrity", checker_path)
+        checker = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(checker)
+        report = checker.verify(ROOT)
+    except Exception as error:
+        raise pytest.UsageError(f"FROZEN checker unavailable: {error}") from error
+    if report["issues"]:
+        names = ", ".join(issue["path"] for issue in report["issues"])
+        raise pytest.UsageError("FROZEN failed: " + names + ". Run python tools/check_frozen.py and restore the trusted release.")
