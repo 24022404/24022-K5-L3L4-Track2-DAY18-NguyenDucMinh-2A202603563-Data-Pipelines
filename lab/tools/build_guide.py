@@ -1,4 +1,4 @@
-"""Build a complete file:// guide with the standard library; no server or CDN."""
+"""Build the Lab 18 offline guide from documents stored in this repository."""
 from __future__ import annotations
 
 from html import escape, unescape

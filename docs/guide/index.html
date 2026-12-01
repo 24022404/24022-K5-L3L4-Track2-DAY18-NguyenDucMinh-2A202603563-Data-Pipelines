@@ -15,7 +15,9 @@
 <p><strong>Bài cá nhân · K5 · L3/L4 · Track2 · Day18.</strong> Buổi thực hành theo đề: 02/12/2026, 15:45–17:35 GMT+7 (110 phút); kiểm tra tại lớp 17:35–18:00. Hạn nộp: <strong>23:59 GMT+7 ngày 02/12/2026</strong>, trừ thông báo riêng của coach/LMS.</p>
 <h2 id="start-ban-se-lam-ra-gi-2">Bạn sẽ làm ra gì?</h2>
 <p>Bạn hoàn thiện <code>lab/src/template.py</code> trên dữ liệu tổng hợp LogiX-VN, giữ kết quả tự kiểm và tự viết báo cáo <code>report/individual/MSSV_HoTen.md</code>. Trọng tâm là chứng minh dữ liệu vẫn đúng sau consumer crash và replay. Mỗi checkpoint có sản phẩm và dấu hiệu hoàn thành trong <a href="#checkpoints">docs/CHECKPOINTS.md</a>. Điểm và bằng chứng nằm ở <a href="#rubric">docs/RUBRIC.md</a>.</p>
-<h2 id="start-chuan-bi-va-bat-dau-3">Chuẩn bị và bắt đầu</h2>
+<h2 id="start-pham-vi-doc-lap-cua-bai-3">Phạm vi độc lập của bài</h2>
+<p>Bộ dữ liệu vận đơn, sự kiện CDC, schema, engine và kiểm thử của Lab 18 đều nằm trong repo này. Core chỉ dùng thư viện chuẩn Python và pytest; chỉ cần một bản clone của repo để làm M1–M5.</p>
+<h2 id="start-chuan-bi-va-bat-dau-4">Chuẩn bị và bắt đầu</h2>
 <p>Repo đề bài: <a href="https://github.com/VinUni-AI20k/K5-L3L4-Track2-Day18-Data-Pipelines" target="_blank" rel="noopener noreferrer">K5-L3L4-Track2-Day18-Data-Pipelines</a>. Tải hoặc clone repo này trước khi thực hiện các bước bên dưới.</p>
 <p>Dùng Python 3.10 trở lên; core chạy trên laptop, không cần API key, tài khoản cloud hoặc Docker. Cài dependency cần Internet một lần; sau đó core chạy cục bộ. Mở terminal tại thư mục chứa README này:</p>
 <div class="codebox"><button class="copy" type="button" aria-live="polite">Sao chép</button><pre><code>python -m venv .venv</code></pre></div>
@@ -24,22 +26,22 @@
 python lab/src/template.py
 python lab/tools/test_lab.py lab/tests/autograder -q</code></pre></div>
 <p>Nếu PowerShell chặn activation, dùng trực tiếp <code>.venv\Scripts\python.exe</code> cho các lệnh Python. Starter smoke phải kết thúc không crash; test chức năng ban đầu chưa đạt vì các TODO chưa được làm. Pytest mặc định kiểm <strong>bài học viên</strong>.</p>
-<h2 id="start-cau-truc-va-pham-vi-chinh-sua-4">Cấu trúc và phạm vi chỉnh sửa</h2>
+<h2 id="start-cau-truc-va-pham-vi-chinh-sua-5">Cấu trúc và phạm vi chỉnh sửa</h2>
 <div class="codebox"><button class="copy" type="button" aria-live="polite">Sao chép</button><pre><code>README.md
 docs/                # checkpoint, rubric, quy định, hướng dẫn và HTML offline
 lab/                 # code, dữ liệu, cấu hình, test, công cụ và kết quả
 report/individual/   # báo cáo cá nhân theo MSSV_HoTen.md</code></pre></div>
 <p>Chỉ sửa <code>lab/src/template.py</code>; giữ <code>pipeline_engine.py</code>, dữ liệu và bộ kiểm thử. Đọc <a href="#walkthrough">hướng dẫn</a>, làm <a href="#exercises">bài tập</a>, rồi đối chiếu <a href="#rules">luật</a> và <a href="#submit">cách nộp</a>.</p>
-<h2 id="start-huong-dan-html-offline-va-tu-kiem-frozen-5">Hướng dẫn HTML offline và tự kiểm FROZEN</h2>
+<h2 id="start-huong-dan-html-offline-va-tu-kiem-frozen-6">Hướng dẫn HTML offline và tự kiểm FROZEN</h2>
 <p>Mở <a href="index.html">docs/guide/index.html</a> trực tiếp trong trình duyệt sau khi tải toàn bộ repo. Giữ index.html, styles.css và app.js cùng thư mục guide; không cần server, CDN hoặc Internet để đọc nội dung và dùng mô phỏng. Hướng dẫn gồm checkpoint, đề bài, rubric, luật, cách đặt tên và mẫu báo cáo. Xem <a href="../visual-guide.md">cách sử dụng</a>.</p>
 <p>Trước khi chạy test và trước khi nộp, kiểm file khóa:</p>
 <div class="codebox"><button class="copy" type="button" aria-live="polite">Sao chép</button><pre><code>python lab/tools/check_frozen.py</code></pre></div>
 <p>FROZEN OK cho biết các file trong <a href="../../lab/config/FROZEN.sha256">lab/config/FROZEN.sha256</a> khớp bản phát hành. Pytest cũng kiểm FROZEN trước khi thu thập test; nếu file khóa bị sửa/mất hoặc manifest hỏng, pytest dừng và chỉ rõ file cần khôi phục. Code học viên trong lab/src/template.py, báo cáo và results không nằm trong danh sách khóa.</p>
-<h2 id="start-gioi-han-mo-phong-6">Giới hạn mô phỏng</h2>
+<h2 id="start-gioi-han-mo-phong-7">Giới hạn mô phỏng</h2>
 <p>Engine SQLite mô phỏng WAL, replication slot, Kafka và registry; không thay thế một lượt vận hành Postgres/Kafka/Debezium thật. Xem <a href="#references">phạm vi và nguồn tham khảo</a>. Stretch chỉ đọc cấu hình Docker/dbt và không có điểm cộng riêng.</p>
-<h2 id="start-nguon-cau-truc-7">Nguồn cấu trúc</h2>
-<p>Nguồn quy ước: <a href="https://github.com/khvavuong/skeleton-lab" target="_blank" rel="noopener noreferrer">skeleton-lab</a> và <a href="https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit" target="_blank" rel="noopener noreferrer">quy ước chung</a>. Dùng tên khóa K5, level L3/L4 và Track2 như Lab17; giữ số Day của đề. Tên repo đề bài là <code>K5-L3L4-Track2-Day18-Data-Pipelines</code> theo quy ước trên.</p>
-<h2 id="start-ben-trong-thu-muc-lab-8">Bên trong thư mục lab</h2>
+<h2 id="start-nguon-cau-truc-8">Nguồn cấu trúc</h2>
+<p>Nguồn quy ước: <a href="https://github.com/khvavuong/skeleton-lab" target="_blank" rel="noopener noreferrer">skeleton-lab</a> và <a href="https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit" target="_blank" rel="noopener noreferrer">quy ước chung</a>. Bài này dùng tên khóa K5, level L3/L4, Track2 và Day18 theo quy ước đã ghi trong đề. Tên repo đề bài là <code>K5-L3L4-Track2-Day18-Data-Pipelines</code> theo quy ước trên.</p>
+<h2 id="start-ben-trong-thu-muc-lab-9">Bên trong thư mục lab</h2>
 <div class="codebox"><button class="copy" type="button" aria-live="polite">Sao chép</button><pre><code>lab/
 ├── src/             # chỉ sửa template.py khi làm bài
 ├── raw-data/        # dữ liệu tổng hợp
@@ -48,7 +50,7 @@ report/individual/   # báo cáo cá nhân theo MSSV_HoTen.md</code></pre></div>
 ├── tools/           # chạy test, kiểm FROZEN, dựng HTML
 └── results/         # log kiểm thử do học viên tạo</code></pre></div>
 <p>Code học viên nằm tại lab/src/template.py. Bộ test và dữ liệu được cấp giữ trong lab; hướng dẫn và quy định ở docs. Báo cáo vẫn dùng report/individual/MSSV_HoTen.md tại root repo để giữ quy ước nộp bài.</p>
-<h2 id="start-cac-lenh-thuong-dung-9">Các lệnh thường dùng</h2>
+<h2 id="start-cac-lenh-thuong-dung-10">Các lệnh thường dùng</h2>
 <div class="codebox"><button class="copy" type="button" aria-live="polite">Sao chép</button><pre><code>python lab/tools/check_frozen.py
 python lab/src/template.py
 python lab/tools/test_lab.py lab/tests/autograder -q
@@ -447,16 +449,16 @@ python lab/tools/test_lab.py lab/tests/test_edge_cases.py lab/tests/test_frozen.
 </tbody>
 </table></div>
 <h2 id="rubric-dieu-kien-dat-va-mat-diem-2">Điều kiện đạt và mất điểm</h2>
-<p>Đạt bài khi ít nhất 75/100 điểm chính và M3 đạt đủ cả hai tiêu chí crash/replay. Bonus không thay thế điều kiện bắt buộc. Thiếu hoặc sai hành vi/bằng chứng của tiêu chí nào thì không đạt phần điểm tương ứng; TA ghi rõ lý do. Log do chạy thật tạo ra; không hard-code output để qua test. Sửa engine, raw-data hoặc bộ test làm kết quả không còn hợp lệ để chấm; khôi phục bản được cấp và chạy lại, báo TA nếu phát hiện lỗi hạ tầng. Sao chép, làm thay và số liệu giả xử lý theo <a href="#rules">docs/RULES.md</a> và quy định lớp.</p>
-<h2 id="rubric-stretch-va-diem-cong-3">Stretch và điểm cộng</h2>
-<p>S1 Docker/dbt là tham khảo kiến thức, +0, không cần để đạt 100 điểm. Không tính phát biểu, giơ tay hay pitching thành điểm bonus của lab. Mức bonus của bài không vượt giới hạn +10 trong quy ước chung.</p>
-<h2 id="rubric-dieu-kien-frozen-nhu-lab17-4">Điều kiện FROZEN như Lab17</h2>
-<p>Sửa file khóa trong lab/config/FROZEN.sha256 hoặc sửa manifest để làm thay đổi phép đo/kiểm/chấm bị <strong>0 điểm toàn bài</strong>. Trước khi nộp chạy <code>python lab/tools/check_frozen.py</code>; pytest tự dừng nếu phát hiện thay đổi. TA phải đối chiếu bản phát hành tin cậy theo <a href="#rules">docs/RULES.md</a>. Việc kiểm hash không cộng điểm và không thay đổi tổng 100 điểm hoặc phần bonus của bài.</p><p class="page-end">Lab 18 · Hướng dẫn offline · Các ô checklist chỉ giúp tự theo dõi, không xác nhận điểm.</p></article>
+<p>Đạt bài khi ít nhất 75/100 điểm chính và M3 đạt đủ cả hai tiêu chí crash/replay. Thiếu hoặc sai hành vi/bằng chứng của tiêu chí nào thì không đạt phần điểm tương ứng; TA ghi rõ lý do. Log do chạy thật tạo ra; không hard-code output để qua test. Sửa engine, raw-data hoặc bộ test làm kết quả không còn hợp lệ để chấm; khôi phục bản được cấp và chạy lại, báo TA nếu phát hiện lỗi hạ tầng. Sao chép, làm thay và số liệu giả xử lý theo <a href="#rules">docs/RULES.md</a> và quy định lớp.</p>
+<h2 id="rubric-tham-khao-docker-dbt-khong-cong-diem-3">Tham khảo Docker/dbt — không cộng điểm</h2>
+<p>Phần S1 yêu cầu đọc và đối chiếu cấu hình của chính Lab 18, không có test pytest riêng và không cộng điểm. Hoàn thành đủ M1–M5 có thể đạt 100/100 theo bảng trên; không có thêm hạng mục bonus trong bài này.</p>
+<h2 id="rubric-dieu-kien-frozen-cua-lab-18-4">Điều kiện FROZEN của Lab 18</h2>
+<p>Sửa file khóa trong lab/config/FROZEN.sha256 hoặc sửa manifest để làm thay đổi phép đo/kiểm/chấm bị <strong>0 điểm toàn bài</strong>. Trước khi nộp chạy <code>python lab/tools/check_frozen.py</code>; pytest tự dừng nếu phát hiện thay đổi. TA phải đối chiếu bản phát hành tin cậy theo <a href="#rules">docs/RULES.md</a>. Việc kiểm hash không cộng điểm và không thay đổi tổng 100 điểm của bài.</p><p class="page-end">Lab 18 · Hướng dẫn offline · Các ô checklist chỉ giúp tự theo dõi, không xác nhận điểm.</p></article>
 <article class="page" id="rules" data-title="Quy định và FROZEN"><div class="source">Nội dung từ <a href="../../docs/RULES.md">docs/RULES.md</a></div><h1 id="rules-quy-dinh-lam-bai-lab-18-1">Quy định làm bài — Lab 18</h1>
 <h2 id="rules-ca-nhan-hop-tac-va-dan-nguon-2">Cá nhân, hợp tác và dẫn nguồn</h2>
 <p>Thực hiện bài cá nhân. Có thể trao đổi khái niệm và cách đọc lỗi; code, kết quả và báo cáo phải phản ánh phần việc tự làm và tự giải thích được. Không sao chép bài, nhận bài làm thay hoặc sử dụng lời giải supporter làm bài nộp. Dẫn nguồn khi tham khảo tài liệu/code/dữ liệu bên ngoài và ghi công cụ AI đã dùng.</p>
 <h2 id="rules-ai-va-cong-cu-3">AI và công cụ</h2>
-<p>Áp dụng cách dùng AI như Lab17: được hỏi khái niệm, lỗi và nhận gợi ý code; phải tự kiểm chứng bằng chương trình và test. Không dùng AI để tạo hoặc sửa kết quả kiểm thử, bịa bằng chứng hoặc viết báo cáo thay mình. Báo cáo phải nêu phần AI hỗ trợ và cách tự kiểm tra.</p>
+<p>Trong Lab 18, được dùng AI để hỏi khái niệm, lỗi và nhận gợi ý code; phải tự kiểm chứng bằng chương trình và test. Không dùng AI để tạo hoặc sửa kết quả kiểm thử, bịa bằng chứng hoặc viết báo cáo thay mình. Báo cáo phải nêu phần AI hỗ trợ và cách tự kiểm tra.</p>
 <h2 id="rules-pham-vi-sua-va-bang-chung-4">Phạm vi sửa và bằng chứng</h2>
 <p>Làm bài ở <code>lab/src/template.py</code>; không sửa <code>pipeline_engine.py</code>, raw-data, conftest hoặc test để thay đổi cách chấm. Commit theo milestone; giữ code, log và báo cáo gắn với nhau. Báo TA kèm cách tái hiện nếu phát hiện lỗi hạ tầng. Tự giải thích kết quả và các giới hạn mô phỏng; số test xanh không thay phần kiểm tra code/vấn đáp của TA.</p>
 <h2 id="rules-secret-va-du-lieu-5">Secret và dữ liệu</h2>
@@ -466,7 +468,7 @@ python lab/tools/test_lab.py lab/tests/test_edge_cases.py lab/tests/test_frozen.
 <h2 id="rules-frozen-pham-vi-khoa-va-xu-ly-thay-doi-7">FROZEN: phạm vi khóa và xử lý thay đổi</h2>
 <p><a href="../../lab/config/FROZEN.sha256">lab/config/FROZEN.sha256</a> khóa engine, dữ liệu đầu vào, test, cấu hình pytest/dependency, checker FROZEN, bộ dựng hướng dẫn và tài nguyên HTML được cấp. lab/src/template.py, báo cáo cá nhân và results được phép sửa khi làm bài. Repo dùng LF qua .gitattributes để SHA-256 giống nhau trên Windows và Linux; không tự chuyển line ending các file khóa.</p>
 <p>Chạy <code>python lab/tools/check_frozen.py</code>; không sửa manifest hoặc cập nhật hash để hợp thức hóa thay đổi. Nếu checker báo lỗi, khôi phục file từ bản đề gốc tin cậy và chạy lại. Nếu phát hiện lỗi hạ tầng, báo coach/TA cùng cách tái hiện; chỉ coach mới phát hành bản sửa cùng manifest mới.</p>
-<p>Như Lab17, sửa file FROZEN hoặc manifest để thay đổi phép kiểm/chấm bị <strong>0 điểm toàn bài</strong>. Coach/TA đối chiếu với manifest của bản đề đã phát hành, không lấy manifest do học viên tự tạo làm chuẩn. SHA-256 phát hiện thay đổi so với manifest; nó không xác thực tác giả và không ngăn người dùng sửa đồng thời checker/manifest. Không xem checker local là bằng chứng duy nhất cho chấm chính thức.</p><p class="page-end">Lab 18 · Hướng dẫn offline · Các ô checklist chỉ giúp tự theo dõi, không xác nhận điểm.</p></article>
+<p>Sửa file FROZEN hoặc manifest để thay đổi phép kiểm/chấm bị <strong>0 điểm toàn bài</strong>. Coach/TA đối chiếu với manifest của bản đề đã phát hành, không lấy manifest do học viên tự tạo làm chuẩn. SHA-256 phát hiện thay đổi so với manifest; nó không xác thực tác giả và không ngăn người dùng sửa đồng thời checker/manifest. Không xem checker local là bằng chứng duy nhất cho chấm chính thức.</p><p class="page-end">Lab 18 · Hướng dẫn offline · Các ô checklist chỉ giúp tự theo dõi, không xác nhận điểm.</p></article>
 <article class="page" id="submit" data-title="Đặt tên và nộp bài"><div class="source">Nội dung từ <a href="../../docs/SUBMISSION.md">docs/SUBMISSION.md</a></div><h1 id="submit-nop-bai-lab-18-1">Nộp bài — Lab 18</h1>
 <h2 id="submit-hinh-thuc-va-ten-repo-2">Hình thức và tên repo</h2>
 <p><strong>Bài cá nhân.</strong> Repo đề bài: <code>K5-L3L4-Track2-Day18-Data-Pipelines</code>. Repo nộp: <code>K5-L3L4-Track2-DAY18-HoVaTen-MSSV-Data-Pipelines</code>. Ví dụ: <code>K5-L3L4-Track2-DAY18-NguyenVanAn-20241234-Data-Pipelines</code>. Dùng tên không dấu, không khoảng trắng, giữ <code>Track2</code>, <code>DAY18</code> và level <code>L3L4</code>. Không tạo TEAM.md hoặc báo cáo nhóm cho bài cá nhân.</p>
@@ -521,7 +523,7 @@ python lab/tools/test_lab.py lab/tests/test_edge_cases.py lab/tests/test_frozen.
 <li>Python, hệ điều hành và phiên bản dependency thực tế:
 </li></ul>
 <h2 id="report-2-tom-tat-cach-lam-3">2. Tóm tắt cách làm</h2>
-<p>Mô tả luồng làm bài, checkpoint đã hoàn thành và giới hạn của mô phỏng.</p>
+<p>Mô tả luồng CDC → outbox → sink, bốn lượt đối chứng crash/replay và các checkpoint đã hoàn thành của Lab 18. Nêu giới hạn mô phỏng SQLite/Kafka/WAL cục bộ.</p>
 <h2 id="report-3-ket-qua-va-bang-chung-4">3. Kết quả và bằng chứng</h2>
 <p>Dẫn đến code <code>../../lab/src/template.py</code> và log đã tạo trong <code>../../lab/results</code>. Không thay hướng dẫn bằng số mẫu của đề nếu chưa chạy ra kết quả đó.</p>
 <h3 id="report-m1-delete-visibility-5">M1 — Delete Visibility</h3>
@@ -534,8 +536,8 @@ python lab/tools/test_lab.py lab/tests/test_edge_cases.py lab/tests/test_frozen.
 <p>Ghi hành vi quan sát được, lệnh kiểm tra, commit và đường dẫn log. Giải thích bằng kết quả của bạn: Lag vượt 32.768 byte; heartbeat đưa lag về 0; drop slot và reclaim đưa retained WAL về 0.</p>
 <h3 id="report-m5-schema-evolution-backward-9">M5 — Schema Evolution BACKWARD</h3>
 <p>Ghi hành vi quan sát được, lệnh kiểm tra, commit và đường dẫn log. Giải thích bằng kết quả của bạn: v1 và v2 được chấp nhận; v3 và v4 bị từ chối với lý do và tên trường cụ thể.</p>
-<h3 id="report-stretch-neu-lam-10">Stretch (nếu làm)</h3>
-<p>Ghi phần đã làm, lệnh và bằng chứng; nếu bỏ qua, ghi rõ.</p>
+<h3 id="report-tham-khao-docker-dbt-tuy-chon-khong-cong-diem-10">Tham khảo Docker/dbt (tùy chọn, không cộng điểm)</h3>
+<p>Nếu đọc phần tham khảo, giải thích publication, replication slot, Outbox Event Router và dbt đối chiếu với engine của Lab 18. Không cần nộp log pytest stretch; nếu bỏ qua, ghi rõ.</p>
 <h2 id="report-4-quyet-dinh-ky-thuat-11">4. Quyết định kỹ thuật</h2>
 <p>Chọn một quyết định ảnh hưởng kết quả, giải thích đầu vào/đầu ra và đánh đổi. Phân biệt khái niệm production với phần engine mô phỏng.</p>
 <h2 id="report-5-kho-khan-va-cach-xu-ly-12">5. Khó khăn và cách xử lý</h2>

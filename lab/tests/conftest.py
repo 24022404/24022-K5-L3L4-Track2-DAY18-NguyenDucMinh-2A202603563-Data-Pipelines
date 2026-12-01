@@ -1,4 +1,4 @@
-"""Select the learner implementation by default; never silently grade the answer key."""
+"""Select the implementation for Lab 18; the default is its student template."""
 import importlib
 import importlib.util
 import os
@@ -28,7 +28,6 @@ def engine():
 
 
 def pytest_configure(config):
-    config.addinivalue_line("markers", "stretch: optional bonus outside the 100-point core")
     checker_path = ROOT / "lab/tools/check_frozen.py"
     try:
         spec = importlib.util.spec_from_file_location("release_integrity", checker_path)

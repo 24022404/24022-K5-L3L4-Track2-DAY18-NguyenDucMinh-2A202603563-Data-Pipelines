@@ -13,7 +13,7 @@
 
 ## 2. Tóm tắt cách làm
 
-Mô tả luồng làm bài, checkpoint đã hoàn thành và giới hạn của mô phỏng.
+Mô tả luồng CDC → outbox → sink, bốn lượt đối chứng crash/replay và các checkpoint đã hoàn thành của Lab 18. Nêu giới hạn mô phỏng SQLite/Kafka/WAL cục bộ.
 
 ## 3. Kết quả và bằng chứng
 
@@ -39,9 +39,9 @@ Ghi hành vi quan sát được, lệnh kiểm tra, commit và đường dẫn l
 
 Ghi hành vi quan sát được, lệnh kiểm tra, commit và đường dẫn log. Giải thích bằng kết quả của bạn: v1 và v2 được chấp nhận; v3 và v4 bị từ chối với lý do và tên trường cụ thể.
 
-### Stretch (nếu làm)
+### Tham khảo Docker/dbt (tùy chọn, không cộng điểm)
 
-Ghi phần đã làm, lệnh và bằng chứng; nếu bỏ qua, ghi rõ.
+Nếu đọc phần tham khảo, giải thích publication, replication slot, Outbox Event Router và dbt đối chiếu với engine của Lab 18. Không cần nộp log pytest stretch; nếu bỏ qua, ghi rõ.
 
 ## 4. Quyết định kỹ thuật
 

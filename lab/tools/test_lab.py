@@ -1,4 +1,4 @@
-"""Run the lab's pytest suite with configuration and root resolved automatically."""
+"""Run the local Lab 18 test suite with its own configuration and repository root."""
 from pathlib import Path
 import subprocess
 import sys

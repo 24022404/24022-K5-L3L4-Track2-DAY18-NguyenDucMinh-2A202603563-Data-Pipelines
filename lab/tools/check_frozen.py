@@ -1,4 +1,4 @@
-"""Check the trusted release manifest. This command never rewrites checksums."""
+"""Check the Lab 18 release manifest; this command never rewrites checksums."""
 from __future__ import annotations
 
 import argparse

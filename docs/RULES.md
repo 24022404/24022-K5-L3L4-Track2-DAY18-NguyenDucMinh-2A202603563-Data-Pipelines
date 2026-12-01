@@ -6,7 +6,7 @@ Thực hiện bài cá nhân. Có thể trao đổi khái niệm và cách đọ
 
 ## AI và công cụ
 
-Áp dụng cách dùng AI như Lab17: được hỏi khái niệm, lỗi và nhận gợi ý code; phải tự kiểm chứng bằng chương trình và test. Không dùng AI để tạo hoặc sửa kết quả kiểm thử, bịa bằng chứng hoặc viết báo cáo thay mình. Báo cáo phải nêu phần AI hỗ trợ và cách tự kiểm tra.
+Trong Lab 18, được dùng AI để hỏi khái niệm, lỗi và nhận gợi ý code; phải tự kiểm chứng bằng chương trình và test. Không dùng AI để tạo hoặc sửa kết quả kiểm thử, bịa bằng chứng hoặc viết báo cáo thay mình. Báo cáo phải nêu phần AI hỗ trợ và cách tự kiểm tra.
 
 ## Phạm vi sửa và bằng chứng
 
@@ -27,4 +27,4 @@ Sau deadline, giữ commit đã nộp làm mốc. Khi sửa/bổ sung, ghi rõ c
 
 Chạy `python lab/tools/check_frozen.py`; không sửa manifest hoặc cập nhật hash để hợp thức hóa thay đổi. Nếu checker báo lỗi, khôi phục file từ bản đề gốc tin cậy và chạy lại. Nếu phát hiện lỗi hạ tầng, báo coach/TA cùng cách tái hiện; chỉ coach mới phát hành bản sửa cùng manifest mới.
 
-Như Lab17, sửa file FROZEN hoặc manifest để thay đổi phép kiểm/chấm bị **0 điểm toàn bài**. Coach/TA đối chiếu với manifest của bản đề đã phát hành, không lấy manifest do học viên tự tạo làm chuẩn. SHA-256 phát hiện thay đổi so với manifest; nó không xác thực tác giả và không ngăn người dùng sửa đồng thời checker/manifest. Không xem checker local là bằng chứng duy nhất cho chấm chính thức.
+Sửa file FROZEN hoặc manifest để thay đổi phép kiểm/chấm bị **0 điểm toàn bài**. Coach/TA đối chiếu với manifest của bản đề đã phát hành, không lấy manifest do học viên tự tạo làm chuẩn. SHA-256 phát hiện thay đổi so với manifest; nó không xác thực tác giả và không ngăn người dùng sửa đồng thời checker/manifest. Không xem checker local là bằng chứng duy nhất cho chấm chính thức.

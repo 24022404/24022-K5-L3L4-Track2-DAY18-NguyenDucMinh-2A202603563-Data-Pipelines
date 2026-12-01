@@ -8,6 +8,10 @@ Buổi thực hành theo đề: 02/12/2026, 15:45–17:35 GMT+7 (110 phút); ki�
 Bạn hoàn thiện `lab/src/template.py` trên dữ liệu tổng hợp LogiX-VN, giữ kết quả tự kiểm và tự viết báo cáo `report/individual/MSSV_HoTen.md`. Trọng tâm là chứng minh dữ liệu vẫn đúng sau consumer crash và replay.
 Mỗi checkpoint có sản phẩm và dấu hiệu hoàn thành trong [docs/CHECKPOINTS.md](docs/CHECKPOINTS.md). Điểm và bằng chứng nằm ở [docs/RUBRIC.md](docs/RUBRIC.md).
 
+## Phạm vi độc lập của bài
+
+Bộ dữ liệu vận đơn, sự kiện CDC, schema, engine và kiểm thử của Lab 18 đều nằm trong repo này. Core chỉ dùng thư viện chuẩn Python và pytest; chỉ cần một bản clone của repo để làm M1–M5.
+
 ## Chuẩn bị và bắt đầu
 
 Repo đề bài: [K5-L3L4-Track2-Day18-Data-Pipelines](https://github.com/VinUni-AI20k/K5-L3L4-Track2-Day18-Data-Pipelines). Tải hoặc clone repo này trước khi thực hiện các bước bên dưới.
@@ -58,7 +62,7 @@ Xem [phạm vi và nguồn tham khảo](docs/references/README.md). Stretch ch�
 
 ## Nguồn cấu trúc
 
-Nguồn quy ước: [skeleton-lab](https://github.com/khvavuong/skeleton-lab) và [quy ước chung](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit). Dùng tên khóa K5, level L3/L4 và Track2 như Lab17; giữ số Day của đề.
+Nguồn quy ước: [skeleton-lab](https://github.com/khvavuong/skeleton-lab) và [quy ước chung](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit). Bài này dùng tên khóa K5, level L3/L4, Track2 và Day18 theo quy ước đã ghi trong đề.
 Tên repo đề bài là `K5-L3L4-Track2-Day18-Data-Pipelines` theo quy ước trên.
 
 

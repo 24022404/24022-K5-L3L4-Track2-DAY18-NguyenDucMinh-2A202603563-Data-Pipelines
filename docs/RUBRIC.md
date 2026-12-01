@@ -13,14 +13,13 @@
 
 ## Điều kiện đạt và mất điểm
 
-Đạt bài khi ít nhất 75/100 điểm chính và M3 đạt đủ cả hai tiêu chí crash/replay. Bonus không thay thế điều kiện bắt buộc.
+Đạt bài khi ít nhất 75/100 điểm chính và M3 đạt đủ cả hai tiêu chí crash/replay.
 Thiếu hoặc sai hành vi/bằng chứng của tiêu chí nào thì không đạt phần điểm tương ứng; TA ghi rõ lý do. Log do chạy thật tạo ra; không hard-code output để qua test. Sửa engine, raw-data hoặc bộ test làm kết quả không còn hợp lệ để chấm; khôi phục bản được cấp và chạy lại, báo TA nếu phát hiện lỗi hạ tầng. Sao chép, làm thay và số liệu giả xử lý theo [docs/RULES.md](RULES.md) và quy định lớp.
 
-## Stretch và điểm cộng
+## Tham khảo Docker/dbt — không cộng điểm
 
-S1 Docker/dbt là tham khảo kiến thức, +0, không cần để đạt 100 điểm.
-Không tính phát biểu, giơ tay hay pitching thành điểm bonus của lab. Mức bonus của bài không vượt giới hạn +10 trong quy ước chung.
+Phần S1 yêu cầu đọc và đối chiếu cấu hình của chính Lab 18, không có test pytest riêng và không cộng điểm. Hoàn thành đủ M1–M5 có thể đạt 100/100 theo bảng trên; không có thêm hạng mục bonus trong bài này.
 
-## Điều kiện FROZEN như Lab17
+## Điều kiện FROZEN của Lab 18
 
-Sửa file khóa trong lab/config/FROZEN.sha256 hoặc sửa manifest để làm thay đổi phép đo/kiểm/chấm bị **0 điểm toàn bài**. Trước khi nộp chạy `python lab/tools/check_frozen.py`; pytest tự dừng nếu phát hiện thay đổi. TA phải đối chiếu bản phát hành tin cậy theo [docs/RULES.md](RULES.md). Việc kiểm hash không cộng điểm và không thay đổi tổng 100 điểm hoặc phần bonus của bài.
+Sửa file khóa trong lab/config/FROZEN.sha256 hoặc sửa manifest để làm thay đổi phép đo/kiểm/chấm bị **0 điểm toàn bài**. Trước khi nộp chạy `python lab/tools/check_frozen.py`; pytest tự dừng nếu phát hiện thay đổi. TA phải đối chiếu bản phát hành tin cậy theo [docs/RULES.md](RULES.md). Việc kiểm hash không cộng điểm và không thay đổi tổng 100 điểm của bài.

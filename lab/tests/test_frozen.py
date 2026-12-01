@@ -1,4 +1,4 @@
-"""Release integrity checks; learner code and evidence stay editable."""
+"""Lab 18 release integrity checks; learner code and evidence stay editable."""
 import importlib.util
 import os
 from pathlib import Path
