@@ -9,7 +9,7 @@
 
 ## Bước 0 — Bắt đầu từ root (2 phút)
 
-Root là thư mục chứa README.md, src, autograder và raw-data. Cài dependency bằng `python -m pip install -r requirements.txt`, chạy `python src/template.py`, rồi chạy `python -m pytest autograder -q`. Smoke phải không crash; 10 test chức năng ban đầu chưa đạt vì TODO chưa được làm. Không dùng kết quả mẫu của đề làm bằng chứng đã chạy.
+Root là thư mục chứa README.md, src, autograder và raw-data. Cài dependency bằng `python -m pip install -r config/requirements.txt`, chạy `python src/template.py`, rồi chạy `python tools/test_lab.py tests/autograder -q`. Smoke phải không crash; 10 test chức năng ban đầu chưa đạt vì TODO chưa được làm. Không dùng kết quả mẫu của đề làm bằng chứng đã chạy.
 
 ## Milestone 1 (CORE · 15 phút · 15:47–16:02): Delete Visibility — Batch vs. Log-Based CDC
 
@@ -38,7 +38,7 @@ Chứng minh bằng thực nghiệm trên dữ liệu LogiX-VN (`raw-data/logix_
 
 ### Kiểm chứng Milestone 1
 ```bash
-python -m pytest autograder/test_lab.py -k "m1" -v
+python tools/test_lab.py tests/autograder/test_lab.py -k "m1" -v
 ```
 Kỳ vọng: **2/2 PASSED**.
 
@@ -64,7 +64,7 @@ Triệt tiêu lỗi **Dual Write** bằng cách ghi `cod_shipments` và `outbox_
 
 ### Kiểm chứng Milestone 2
 ```bash
-python -m pytest autograder/test_lab.py -k "m2" -v
+python tools/test_lab.py tests/autograder/test_lab.py -k "m2" -v
 ```
 Kỳ vọng: **3/3 PASSED**.
 
@@ -112,7 +112,7 @@ Append đã có 12 dòng và tổng 7.850.000 đồng ngay cả khi không crash
 
 ### Kiểm chứng Milestone 3
 ```bash
-python -m pytest autograder/test_lab.py -k "m3" -v
+python tools/test_lab.py tests/autograder/test_lab.py -k "m3" -v
 ```
 Kỳ vọng: **2/2 PASSED**.
 
@@ -132,7 +132,7 @@ Diễn tập phát hiện WAL retention phình to khi dừng connector mà quên
 
 ### Kiểm chứng Milestone 4
 ```bash
-python -m pytest autograder/test_lab.py -k "m4" -v
+python tools/test_lab.py tests/autograder/test_lab.py -k "m4" -v
 ```
 Kỳ vọng: **1/1 PASSED**.
 
@@ -154,7 +154,7 @@ Cài đặt bộ kiểm duyệt tương thích `BACKWARD` trong Schema Registry:
 
 ### Kiểm chứng toàn bộ Core Tasks (17:22–17:35 Buffer (13 phút))
 ```bash
-python -m pytest autograder/ -v
+python tools/test_lab.py tests/autograder/ -v
 ```
 **Đích đến:** `10 passed`! Chụp kết quả terminal chuẩn bị cho phiên Live Verification lúc `17:35`.
 
@@ -163,9 +163,9 @@ python -m pytest autograder/ -v
 ## ⭐ Stretch Task S1 (TÙY CHỌN — Ngoài Quỹ 95 Phút): Docker & `dbt` Tham khảo production
 
 Dành cho học viên hoàn thành sớm trước `17:20` hoặc tự nghiên cứu sau giờ học:
-1. Mở [`references/docker/docker-compose.yml`](../references/docker/docker-compose.yml): đối chiếu cấu hình **Kafka KRaft trong cấu hình tham khảo** (không còn ZooKeeper!) và các tham số Postgres 18 (`wal_level=logical`, `max_slot_wal_keep_size=2GB`).
-2. Mở [`references/docker/debezium-postgres-connector.json`](../references/docker/debezium-postgres-connector.json): xác định nơi cấu hình `topic.prefix`, `plugin.name: pgoutput`, `tombstones.on.delete`, `heartbeat.action.query`, `signal.data.collection` (DBLog) và SMT `EventRouter` cho Outbox.
-3. Mở [`references/docker/dbt_fct_cod_settlement.sql`](../references/docker/dbt_fct_cod_settlement.sql): giải thích bằng 3 câu vì sao model chọn `on_schema_change='append_new_columns'` và lọc `where op is not null` trước khi `row_number()`.
+1. Mở [`docs/references/docker/docker-compose.yml`](references/docker/docker-compose.yml): đối chiếu cấu hình **Kafka KRaft trong cấu hình tham khảo** (không còn ZooKeeper!) và các tham số Postgres 18 (`wal_level=logical`, `max_slot_wal_keep_size=2GB`).
+2. Mở [`docs/references/docker/debezium-postgres-connector.json`](references/docker/debezium-postgres-connector.json): xác định nơi cấu hình `topic.prefix`, `plugin.name: pgoutput`, `tombstones.on.delete`, `heartbeat.action.query`, `signal.data.collection` (DBLog) và SMT `EventRouter` cho Outbox.
+3. Mở [`docs/references/docker/dbt_fct_cod_settlement.sql`](references/docker/dbt_fct_cod_settlement.sql): giải thích bằng 3 câu vì sao model chọn `on_schema_change='append_new_columns'` và lọc `where op is not null` trước khi `row_number()`.
 
 
 ## Lưu bằng chứng và hoàn tất bài nộp
@@ -175,16 +175,16 @@ Dành cho học viên hoàn thành sớm trước `17:20` hoặc tự nghiên c�
 PowerShell:
 
 ```powershell
-python -m pytest autograder -q  2>&1 | Tee-Object -FilePath results/pytest-core.txt
-python -m pytest tests -q 2>&1 | Tee-Object -FilePath results/pytest-edge.txt
+python tools/test_lab.py tests/autograder -q  2>&1 | Tee-Object -FilePath results/pytest-core.txt
+python tools/test_lab.py tests/test_edge_cases.py tests/test_frozen.py -q 2>&1 | Tee-Object -FilePath results/pytest-edge.txt
 ```
 
 Bash:
 
 ```bash
 set -o pipefail
-python -m pytest autograder -q  2>&1 | tee results/pytest-core.txt
-python -m pytest tests -q 2>&1 | tee results/pytest-edge.txt
+python tools/test_lab.py tests/autograder -q  2>&1 | tee results/pytest-core.txt
+python tools/test_lab.py tests/test_edge_cases.py tests/test_frozen.py -q 2>&1 | tee results/pytest-edge.txt
 ```
 
 Đọc summary và exit code; Tee-Object/tee chỉ lưu output, không biến test lỗi thành đạt. Khi chọn test không khớp sẽ có deselected, không phải minh chứng đã hoàn thành milestone.
@@ -193,6 +193,6 @@ Xem [SUBMISSION.md](../SUBMISSION.md) để đặt tên repo/báo cáo và nộp
 
 ## Đọc hướng dẫn offline và kiểm tra file khóa
 
-Mở [bản HTML](../guide/index.html) trực tiếp trên máy, giữ ba file trong guide cùng nhau. Bản HTML có mục lục, tìm nội dung tiếng Việt có/không dấu, sáng/tối, sao chép lệnh, checklist tự theo dõi, mô phỏng và chế độ in. Các mô phỏng chỉ giải thích khái niệm, không chạy code bài làm hoặc tạo log nộp.
+Mở [bản HTML](guide/index.html) trực tiếp trên máy, giữ ba file trong guide cùng nhau. Bản HTML có mục lục, tìm nội dung tiếng Việt có/không dấu, sáng/tối, sao chép lệnh, checklist tự theo dõi, mô phỏng và chế độ in. Các mô phỏng chỉ giải thích khái niệm, không chạy code bài làm hoặc tạo log nộp.
 
-Trước khi bắt đầu và trước khi nộp, chạy `python tools/check_frozen.py`. Kết quả FROZEN OK phải có đủ số file được khóa; nếu CHANGED/MISSING/INVALID, khôi phục từ bản đề và báo TA nếu cần. Không sửa FROZEN.sha256. Pytest cũng kiểm trước khi thu thập test, nên lỗi FROZEN phải được xử lý trước khi xem lỗi TODO. Quy định điểm 0 khi sửa file khóa để thay đổi phép chấm nằm trong [RULES.md](../RULES.md).
+Trước khi bắt đầu và trước khi nộp, chạy `python tools/check_frozen.py`. Kết quả FROZEN OK phải có đủ số file được khóa; nếu CHANGED/MISSING/INVALID, khôi phục từ bản đề và báo TA nếu cần. Không sửa config/FROZEN.sha256. Pytest cũng kiểm trước khi thu thập test, nên lỗi FROZEN phải được xử lý trước khi xem lỗi TODO. Quy định điểm 0 khi sửa file khóa để thay đổi phép chấm nằm trong [RULES.md](../RULES.md).

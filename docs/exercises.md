@@ -10,7 +10,7 @@ So sánh một lần đọc trạng thái hiện tại với lịch sử thay đ
 
 1. Đọc dữ liệu và contract hàm trong template trước khi sửa.
 2. Nạp seed, cập nhật trạng thái và xóa vận đơn; đối chiếu hai luồng đọc.
-3. Chạy `python -m pytest autograder -k m1 -q`, ghi kết quả và giải thích vào báo cáo.
+3. Chạy `python tools/test_lab.py tests/autograder -k m1 -q`, ghi kết quả và giải thích vào báo cáo.
 
 **Hoàn thành khi:** Batch không thấy LX-DEL-001 và DELIVERY_FAILED; CDC có delete, tombstone và đủ trạng thái trung gian.
 
@@ -23,7 +23,7 @@ Dual write xảy ra khi dữ liệu nghiệp vụ được ghi thành công như
 
 1. Đọc dữ liệu và contract hàm trong template trước khi sửa.
 2. Thực hiện hai hàm outbox; tiêm lỗi giữa hai lần ghi và kiểm tra rollback.
-3. Chạy `python -m pytest autograder -k m2 -q`, ghi kết quả và giải thích vào báo cáo.
+3. Chạy `python tools/test_lab.py tests/autograder -k m2 -q`, ghi kết quả và giải thích vào báo cáo.
 
 **Hoàn thành khi:** Ghi thành công có cả hai bảng; khi lỗi cả hai bảng rỗng; routing đúng topic, key và headers.
 
@@ -36,7 +36,7 @@ At-least-once cho phép nhận lại sự kiện đã ghi vào sink nếu consum
 
 1. Đọc dữ liệu và contract hàm trong template trước khi sửa.
 2. Chạy bốn lượt đối chứng, ghi sink trước commit offset và so sánh count, tổng COD, SHA-256.
-3. Chạy `python -m pytest autograder -k m3 -q`, ghi kết quả và giải thích vào báo cáo.
+3. Chạy `python tools/test_lab.py tests/autograder -k m3 -q`, ghi kết quả và giải thích vào báo cáo.
 
 **Hoàn thành khi:** Merge sau replay khớp golden: 5 dòng, 2.650.000 đồng và cùng SHA-256. Append từ 12 lên 16 dòng khi replay 4 thông điệp.
 
@@ -49,7 +49,7 @@ Replication slot giữ vị trí mà connector đã xác nhận. Khi connector n
 
 1. Đọc dữ liệu và contract hàm trong template trước khi sửa.
 2. Tạm dừng connector, tạo tải ghi rồi kiểm tra hai cách phục hồi.
-3. Chạy `python -m pytest autograder -k m4 -q`, ghi kết quả và giải thích vào báo cáo.
+3. Chạy `python tools/test_lab.py tests/autograder -k m4 -q`, ghi kết quả và giải thích vào báo cáo.
 
 **Hoàn thành khi:** Lag vượt 32.768 byte; heartbeat đưa lag về 0; drop slot và reclaim đưa retained WAL về 0.
 
@@ -62,10 +62,10 @@ Bộ registry cục bộ kiểm một tập quy tắc BACKWARD đã giản lư�
 
 1. Đọc dữ liệu và contract hàm trong template trước khi sửa.
 2. Đăng ký v1, thử v2/v3/v4 và kiểm tra version chỉ tăng khi schema được chấp nhận.
-3. Chạy `python -m pytest autograder -k m5 -q`, ghi kết quả và giải thích vào báo cáo.
+3. Chạy `python tools/test_lab.py tests/autograder -k m5 -q`, ghi kết quả và giải thích vào báo cáo.
 
 **Hoàn thành khi:** v1 và v2 được chấp nhận; v3 và v4 bị từ chối với lý do và tên trường cụ thể.
 
 ## Stretch S1 — Tham khảo
 
-Đọc cấu hình Docker/dbt trong references/docker và giải thích đối chiếu với engine; không yêu cầu chạy cụm thật và không có điểm cộng riêng.
+Đọc cấu hình Docker/dbt trong docs/references/docker và giải thích đối chiếu với engine; không yêu cầu chạy cụm thật và không có điểm cộng riêng.

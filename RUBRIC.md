@@ -23,4 +23,4 @@ Không tính phát biểu, giơ tay hay pitching thành điểm bonus của lab.
 
 ## Điều kiện FROZEN như Lab17
 
-Sửa file khóa trong FROZEN.sha256 hoặc sửa manifest để làm thay đổi phép đo/kiểm/chấm bị **0 điểm toàn bài**. Trước khi nộp chạy `python tools/check_frozen.py`; pytest tự dừng nếu phát hiện thay đổi. TA phải đối chiếu bản phát hành tin cậy theo [RULES.md](RULES.md). Việc kiểm hash không cộng điểm và không thay đổi tổng 100 điểm hoặc phần bonus của bài.
+Sửa file khóa trong config/FROZEN.sha256 hoặc sửa manifest để làm thay đổi phép đo/kiểm/chấm bị **0 điểm toàn bài**. Trước khi nộp chạy `python tools/check_frozen.py`; pytest tự dừng nếu phát hiện thay đổi. TA phải đối chiếu bản phát hành tin cậy theo [RULES.md](RULES.md). Việc kiểm hash không cộng điểm và không thay đổi tổng 100 điểm hoặc phần bonus của bài.

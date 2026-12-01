@@ -23,7 +23,7 @@ Sau deadline, giữ commit đã nộp làm mốc. Khi sửa/bổ sung, ghi rõ c
 
 ## FROZEN: phạm vi khóa và xử lý thay đổi
 
-[FROZEN.sha256](FROZEN.sha256) khóa engine, dữ liệu đầu vào, test, cấu hình pytest/dependency, checker FROZEN, bộ dựng hướng dẫn và tài nguyên HTML được cấp. src/template.py, báo cáo cá nhân và results được phép sửa khi làm bài. Repo dùng LF qua .gitattributes để SHA-256 giống nhau trên Windows và Linux; không tự chuyển line ending các file khóa.
+[config/FROZEN.sha256](config/FROZEN.sha256) khóa engine, dữ liệu đầu vào, test, cấu hình pytest/dependency, checker FROZEN, bộ dựng hướng dẫn và tài nguyên HTML được cấp. src/template.py, báo cáo cá nhân và results được phép sửa khi làm bài. Repo dùng LF qua .gitattributes để SHA-256 giống nhau trên Windows và Linux; không tự chuyển line ending các file khóa.
 
 Chạy `python tools/check_frozen.py`; không sửa manifest hoặc cập nhật hash để hợp thức hóa thay đổi. Nếu checker báo lỗi, khôi phục file từ bản đề gốc tin cậy và chạy lại. Nếu phát hiện lỗi hạ tầng, báo coach/TA cùng cách tái hiện; chỉ coach mới phát hành bản sửa cùng manifest mới.
 

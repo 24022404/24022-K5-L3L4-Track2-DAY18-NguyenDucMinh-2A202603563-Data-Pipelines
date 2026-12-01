@@ -14,7 +14,7 @@ Ví dụ: `K5-L3L4-Track2-DAY18-NguyenVanAn-20241234-Data-Pipelines`. Dùng tên
 
 ## Kiểm tra trước khi nộp
 
-Từ root, chạy `python tools/check_frozen.py` trước, rồi chạy `python -m pytest autograder -q ` và `python -m pytest tests -q`. Chi tiết lưu log cho Bash/PowerShell ở [hướng dẫn](docs/student_guide.md). Giữ nguyên `conftest.py`, test và `pipeline_engine.py`.
+Từ root, chạy `python tools/check_frozen.py` trước, rồi chạy `python tools/test_lab.py tests/autograder -q ` và `python tools/test_lab.py tests/test_edge_cases.py tests/test_frozen.py -q`. Chi tiết lưu log cho Bash/PowerShell ở [hướng dẫn](docs/student_guide.md). Giữ nguyên `tests/conftest.py`, test và `pipeline_engine.py`.
 
 ## Nơi nộp và deadline
 
@@ -22,7 +22,7 @@ Push bài lên repo cá nhân/GitHub Classroom do lớp cấp, rồi **tự nộ
 
 ## Hướng dẫn offline và file khóa
 
-Mở [guide/index.html](guide/index.html) để đọc toàn bộ hướng dẫn khi không có mạng. Giữ nguyên FROZEN.sha256 và mọi file khóa được liệt kê. Không chỉnh test, engine hoặc checksum để làm xanh kết quả. Khi nộp, code học viên, báo cáo và log vẫn dùng các đường dẫn đã quy định ở trên; các ô checklist HTML không phải bằng chứng pytest.
+Mở [docs/guide/index.html](docs/guide/index.html) để đọc toàn bộ hướng dẫn khi không có mạng. Giữ nguyên config/FROZEN.sha256 và mọi file khóa được liệt kê. Không chỉnh test, engine hoặc checksum để làm xanh kết quả. Khi nộp, code học viên, báo cáo và log vẫn dùng các đường dẫn đã quy định ở trên; các ô checklist HTML không phải bằng chứng pytest.
 
 ## Checklist
 

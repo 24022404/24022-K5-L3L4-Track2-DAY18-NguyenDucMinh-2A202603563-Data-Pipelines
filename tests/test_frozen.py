@@ -17,7 +17,7 @@ spec.loader.exec_module(checker)
 @pytest.fixture
 def copied_release(tmp_path):
     destination = tmp_path / "release"
-    shutil.copytree(ROOT, destination, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", ".venv"))
+    shutil.copytree(ROOT, destination, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache", ".venv"))
     return destination
 
 
@@ -26,7 +26,7 @@ def test_release_frozen_manifest_matches():
     assert result == {"checked": len(checker.LOCKED_PATHS), "issues": []}
 
 
-@pytest.mark.parametrize("relative", ["conftest.py", "autograder/test_lab.py", "tools/check_frozen.py", "guide/index.html"])
+@pytest.mark.parametrize("relative", ["tests/conftest.py", "tests/autograder/test_lab.py", "tools/check_frozen.py", "docs/guide/index.html"])
 def test_changed_protected_file_is_detected(copied_release, relative):
     path = copied_release / relative
     path.write_bytes(path.read_bytes() + b"\n# changed\n")
@@ -47,7 +47,7 @@ def test_learner_code_report_and_results_remain_editable(copied_release):
 
 @pytest.mark.parametrize("damage", ["missing", "malformed", "duplicate", "unsafe", "omitted"])
 def test_invalid_manifest_is_rejected(copied_release, damage):
-    manifest = copied_release / "FROZEN.sha256"
+    manifest = copied_release / "config/FROZEN.sha256"
     original = manifest.read_text(encoding="utf-8")
     if damage == "missing":
         manifest.unlink()
@@ -62,7 +62,7 @@ def test_pytest_stops_before_collection_on_changed_engine(copied_release):
     with (copied_release / engine).open("ab") as handle:
         handle.write(b"\n# changed\n")
     env = dict(os.environ, LAB_TARGET="starter", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8")
-    result = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider"], cwd=copied_release, env=env, capture_output=True, text=True, encoding="utf-8", timeout=30)
+    result = subprocess.run([sys.executable, "tools/test_lab.py", "--collect-only", "-q", "-p", "no:cacheprovider"], cwd=copied_release, env=env, capture_output=True, text=True, encoding="utf-8", timeout=30)
     assert result.returncode == 4, result.stdout + result.stderr
     assert "FROZEN" in result.stdout + result.stderr
     assert engine in result.stdout + result.stderr

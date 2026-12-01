@@ -3,7 +3,7 @@ import math
 from pathlib import Path
 import pytest
 
-RAW_DATA_DIR = Path(__file__).resolve().parent.parent / "raw-data"
+RAW_DATA_DIR = Path(__file__).resolve().parents[2] / "raw-data"
 
 
 def test_m1_batch_misses_hard_delete_and_intermediate_state(lab):

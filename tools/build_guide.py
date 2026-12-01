@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from html import escape, unescape
 import json
+import os
 from pathlib import Path
 import re
 import unicodedata
@@ -19,7 +20,7 @@ PAGES = [
     ("rules", "Quy định và FROZEN", "RULES.md"),
     ("submit", "Đặt tên và nộp bài", "SUBMISSION.md"),
     ("report", "Mẫu báo cáo", "report/individual/MSSV_HoTen.md"),
-    ("references", "Giới hạn mô phỏng", "references/README.md"),
+    ("references", "Giới hạn mô phỏng", "docs/references/README.md"),
 ]
 MAPPED = {(ROOT / source).resolve(): key for key, title, source in PAGES if source}
 
@@ -39,7 +40,7 @@ def target(href, source):
     if path in MAPPED:
         return "#" + MAPPED[path], False
     if path.is_relative_to(ROOT):
-        return "../" + escape(path.relative_to(ROOT).as_posix(), quote=True), False
+        return escape(os.path.relpath(path, ROOT / "docs/guide").replace(os.sep, "/"), quote=True), False
     return "#start", False
 
 
@@ -171,7 +172,7 @@ def main():
         nav.append(f'<a href="#{key}"><span class="number">{index:02}</span><span>{escape(title)}</span></a>')
         source = ROOT / relative if relative else None
         content = markdown(source.read_text(encoding="utf-8"), source, key) if source else demo()
-        provenance = f'<div class="source">Nội dung từ <a href="../{escape(relative, quote=True)}">{escape(relative)}</a></div>' if relative else ''
+        provenance = f'<div class="source">Nội dung từ <a href="../../{escape(relative, quote=True)}">{escape(relative)}</a></div>' if relative else ''
         articles.append(f'<article class="page" id="{key}" data-title="{escape(title, quote=True)}">{provenance}{content}<p class="page-end">Lab {DAY} · Hướng dẫn offline · Các ô checklist chỉ giúp tự theo dõi, không xác nhận điểm.</p></article>')
     data = {"day":DAY}
     if DAY == 18:
@@ -186,7 +187,7 @@ def main():
 <aside class="rail" id="navigation"><div class="brand">K5 · TRACK 2 · DAY {DAY}</div><h2>{label}</h2><label for="search">Tìm trong hướng dẫn</label><input id="search" type="search" placeholder="Ví dụ: tên repo, FROZEN" autocomplete="off"><p id="search-status" aria-live="polite"></p><nav class="toc" aria-label="Mục lục bài lab">{navigation}</nav><div class="rail-footer"><button id="theme" type="button">Đổi giao diện</button><p>Không cần máy chủ hoặc Internet. Link tài liệu bên ngoài cần mạng khi mở.</p></div></aside>
 <main id="main" tabindex="-1"><header class="toolbar"><div class="eyebrow">Hướng dẫn offline<br><span id="chapter">Bắt đầu</span></div><div class="toolbar-actions"><button id="menu" type="button" aria-controls="navigation" aria-expanded="false">Mục lục</button><button id="print" type="button">In tài liệu</button></div></header><noscript><p class="no-js">JavaScript đang tắt: toàn bộ nội dung vẫn đọc được bên dưới. Bật JavaScript để chuyển mục, tìm kiếm, sao chép lệnh và dùng mô phỏng.</p></noscript>{sections}<footer class="pager"><button id="prev" type="button">Mục trước</button><span id="position">1 / {len(PAGES)}</span><button id="next" type="button">Mục tiếp</button></footer></main></div>
 <script id="demo-data" type="application/json">{encoded}</script><script src="app.js"></script></body></html>'''
-    output = ROOT / "guide/index.html"
+    output = ROOT / "docs/guide/index.html"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(html + "\n", encoding="utf-8", newline="\n")
     print(f"Built {output}: {len(PAGES)} sections; all rendering assets are local")

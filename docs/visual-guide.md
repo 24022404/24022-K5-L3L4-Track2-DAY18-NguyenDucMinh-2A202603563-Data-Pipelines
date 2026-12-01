@@ -1,6 +1,6 @@
 # Hướng dẫn HTML offline — Lab 18
 
-Mở [guide/index.html](../guide/index.html) từ bản repo đã tải về. GitHub hiển thị mã nguồn HTML; để xem giao diện hãy mở file trên máy. Giữ index.html, styles.css và app.js trong thư mục guide. Không cần chạy server hoặc cài package JavaScript, không tải font/CDN.
+Mở [docs/guide/index.html](guide/index.html) từ bản repo đã tải về. GitHub hiển thị mã nguồn HTML; để xem giao diện hãy mở file trên máy. Giữ index.html, styles.css và app.js trong thư mục guide. Không cần chạy server hoặc cài package JavaScript, không tải font/CDN.
 
 ## Đọc và thao tác
 

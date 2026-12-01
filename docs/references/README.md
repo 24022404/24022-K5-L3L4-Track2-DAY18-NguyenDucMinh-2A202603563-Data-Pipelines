@@ -7,6 +7,6 @@ M3 có bốn lượt đối chứng để so riêng ảnh hưởng của replay 
 
 ## Tham khảo ngoài core
 
-Các file trong [docker/](docker/) và dbt là cấu hình tham khảo tùy chọn, không phải stack đã nghiệm thu trên máy học viên. Chúng không được dùng làm bằng chứng đã vận hành Kafka/Postgres thật.
+Các file trong [docker/](docker) và dbt là cấu hình tham khảo tùy chọn, không phải stack đã nghiệm thu trên máy học viên. Chúng không được dùng làm bằng chứng đã vận hành Kafka/Postgres thật.
 
 Nguồn: [PostgreSQL logical decoding](https://www.postgresql.org/docs/current/logicaldecoding-explanation.html), [Debezium outbox](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html).

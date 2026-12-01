@@ -7,22 +7,22 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 
-LOCKED_PATHS = ('autograder/test_lab.py', 'conftest.py', 'guide/app.js', 'guide/index.html', 'guide/styles.css', 'pytest.ini', 'raw-data/logix_cod_events.jsonl', 'raw-data/logix_shipments_seed.json', 'raw-data/schema_versions.json', 'requirements.txt', 'src/pipeline_engine.py', 'tests/test_edge_cases.py', 'tests/test_frozen.py', 'tools/build_guide.py', 'tools/check_frozen.py')
+LOCKED_PATHS = ('config/pytest.ini', 'config/requirements.txt', 'docs/guide/app.js', 'docs/guide/index.html', 'docs/guide/styles.css', 'raw-data/logix_cod_events.jsonl', 'raw-data/logix_shipments_seed.json', 'raw-data/schema_versions.json', 'src/pipeline_engine.py', 'tests/autograder/test_lab.py', 'tests/conftest.py', 'tests/test_edge_cases.py', 'tests/test_frozen.py', 'tools/build_guide.py', 'tools/check_frozen.py', 'tools/test_lab.py')
 
 
 def verify(root: Path | None = None) -> dict:
     root = (root or Path(__file__).resolve().parent.parent).resolve()
-    manifest = root / "FROZEN.sha256"
+    manifest = root / "config/FROZEN.sha256"
     issues = []
     entries = {}
     try:
         lines = manifest.read_text(encoding="utf-8").splitlines()
     except (OSError, UnicodeError) as error:
-        return {"checked": 0, "issues": [{"status": "INVALID", "path": "FROZEN.sha256", "reason": str(error)}]}
+        return {"checked": 0, "issues": [{"status": "INVALID", "path": "config/FROZEN.sha256", "reason": str(error)}]}
     for number, line in enumerate(lines, 1):
         match = re.fullmatch(r"([0-9a-f]{64})  (.+)", line)
         if not match:
-            issues.append({"status": "INVALID", "path": "FROZEN.sha256", "reason": f"Malformed line {number}"})
+            issues.append({"status": "INVALID", "path": "config/FROZEN.sha256", "reason": f"Malformed line {number}"})
             continue
         digest, relative = match.groups()
         path = PurePosixPath(relative)

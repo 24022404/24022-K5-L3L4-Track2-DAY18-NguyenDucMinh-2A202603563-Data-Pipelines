@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 import pytest
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 TARGET = os.environ.get("LAB_TARGET", "starter").strip().lower()
 if TARGET not in {"starter", "solution"}:
@@ -27,7 +27,8 @@ def engine():
     return importlib.import_module("pipeline_engine")
 
 
-def pytest_sessionstart(session):
+def pytest_configure(config):
+    config.addinivalue_line("markers", "stretch: optional bonus outside the 100-point core")
     checker_path = ROOT / "tools/check_frozen.py"
     try:
         spec = importlib.util.spec_from_file_location("release_integrity", checker_path)
