@@ -6,12 +6,12 @@ import sys
 from pathlib import Path
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "lab/src"))
 TARGET = os.environ.get("LAB_TARGET", "starter").strip().lower()
 if TARGET not in {"starter", "solution"}:
     raise pytest.UsageError("LAB_TARGET must be starter or solution")
-CODE = ROOT / ("src/template.py" if TARGET == "starter" else "supporter/solution.py")
+CODE = ROOT / ("lab/src/template.py" if TARGET == "starter" else "lab/supporter/solution.py")
 if not CODE.is_file():
     raise pytest.UsageError("Reference solution is available only in the separate supporter pack")
 
@@ -29,7 +29,7 @@ def engine():
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "stretch: optional bonus outside the 100-point core")
-    checker_path = ROOT / "tools/check_frozen.py"
+    checker_path = ROOT / "lab/tools/check_frozen.py"
     try:
         spec = importlib.util.spec_from_file_location("release_integrity", checker_path)
         checker = importlib.util.module_from_spec(spec)
@@ -39,4 +39,4 @@ def pytest_configure(config):
         raise pytest.UsageError(f"FROZEN checker unavailable: {error}") from error
     if report["issues"]:
         names = ", ".join(issue["path"] for issue in report["issues"])
-        raise pytest.UsageError("FROZEN failed: " + names + ". Run python tools/check_frozen.py and restore the trusted release.")
+        raise pytest.UsageError("FROZEN failed: " + names + ". Run python lab/tools/check_frozen.py and restore the trusted release.")

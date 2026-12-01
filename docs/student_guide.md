@@ -2,19 +2,19 @@
 
 > **Thời lượng Lab:** `15:45 – 17:35` (110 phút) — Thứ Tư 02/12, Phòng H201 & H202
 > **Cấu trúc thời gian:** **Core Tasks (M1–M5): ≤ 95 phút (Bắt buộc để Pass)** · **Setup: 2 phút · Buffer tự kiểm tra: 13 phút** · **Stretch Task (S1): Tùy chọn ngoài quỹ giờ chuẩn**
-> **Bài cá nhân. File bài làm duy nhất:** `src/template.py` (không sửa `pipeline_engine.py`)
+> **Bài cá nhân. File bài làm duy nhất:** `lab/src/template.py` (không sửa `pipeline_engine.py`)
 > **Lưu ý Zero-Key:** Bài demo Google Cloud Skills Boost **`GSP1052`** (Datastream) lúc `15:05–15:20` chỉ dành cho **Giảng viên trình diễn trực tiếp**; bạn **KHÔNG cần tài khoản Google Cloud hay bất kỳ API key nào** để hoàn thành LAB 18 và đạt 10/10 `pytest` trên laptop!
 
 ---
 
 ## Bước 0 — Bắt đầu từ root (2 phút)
 
-Root là thư mục chứa README.md, src, autograder và raw-data. Cài dependency bằng `python -m pip install -r config/requirements.txt`, chạy `python src/template.py`, rồi chạy `python tools/test_lab.py tests/autograder -q`. Smoke phải không crash; 10 test chức năng ban đầu chưa đạt vì TODO chưa được làm. Không dùng kết quả mẫu của đề làm bằng chứng đã chạy.
+Root là thư mục chứa README.md, docs, lab và report. Cài dependency bằng `python -m pip install -r lab/config/requirements.txt`, chạy `python lab/src/template.py`, rồi chạy `python lab/tools/test_lab.py lab/tests/autograder -q`. Smoke phải không crash; 10 test chức năng ban đầu chưa đạt vì TODO chưa được làm. Không dùng kết quả mẫu của đề làm bằng chứng đã chạy.
 
 ## Milestone 1 (CORE · 15 phút · 15:47–16:02): Delete Visibility — Batch vs. Log-Based CDC
 
 ### Mục tiêu
-Chứng minh bằng thực nghiệm trên dữ liệu LogiX-VN (`raw-data/logix_shipments_seed.json`) rằng **nightly batch polling** hoàn toàn mù trước lệnh `DELETE` và trạng thái trung gian `DELIVERY_FAILED`, trong khi **log-based CDC** đọc WAL phát đủ toàn bộ lịch sử chuyển trạng thái, sự kiện `op="d"` và `tombstone` (`value=None`).
+Chứng minh bằng thực nghiệm trên dữ liệu LogiX-VN (`lab/raw-data/logix_shipments_seed.json`) rằng **nightly batch polling** hoàn toàn mù trước lệnh `DELETE` và trạng thái trung gian `DELIVERY_FAILED`, trong khi **log-based CDC** đọc WAL phát đủ toàn bộ lịch sử chuyển trạng thái, sự kiện `op="d"` và `tombstone` (`value=None`).
 
 ### Hướng dẫn từng bước (`TODO 1` — `run_delete_visibility_drill`)
 1. Đọc danh sách vận đơn ban đầu từ `seed_path` (nếu `None`, mặc định `RAW_DATA_DIR / "logix_shipments_seed.json"`).
@@ -38,7 +38,7 @@ Chứng minh bằng thực nghiệm trên dữ liệu LogiX-VN (`raw-data/logix_
 
 ### Kiểm chứng Milestone 1
 ```bash
-python tools/test_lab.py tests/autograder/test_lab.py -k "m1" -v
+python lab/tools/test_lab.py lab/tests/autograder/test_lab.py -k "m1" -v
 ```
 Kỳ vọng: **2/2 PASSED**.
 
@@ -64,7 +64,7 @@ Triệt tiêu lỗi **Dual Write** bằng cách ghi `cod_shipments` và `outbox_
 
 ### Kiểm chứng Milestone 2
 ```bash
-python tools/test_lab.py tests/autograder/test_lab.py -k "m2" -v
+python lab/tools/test_lab.py lab/tests/autograder/test_lab.py -k "m2" -v
 ```
 Kỳ vọng: **3/3 PASSED**.
 
@@ -96,7 +96,7 @@ Chứng minh bằng số liệu và mã băm **`SHA-256`** rằng khi consumer b
    - **Commit Offset (At-Least-Once):** Chỉ sau khi kết thúc vòng `for` mà không crash, duyệt qua `max_offset_by_partition` và gọi `broker.commit_offset(topic, group_id, partition, highest_offset + 1)`.
    - Trả về `processed`.
 2. **`run_crash_and_replay_proof(events_path=None, crash_after_n=4)`:**
-   - Viết hàm phụ nạp từng dòng JSON từ `raw-data/logix_cod_events.jsonl` vào một `LocalKafkaBroker` (topic `"logix.public.cod_shipments"`, 6 partitions).
+   - Viết hàm phụ nạp từng dòng JSON từ `lab/raw-data/logix_cod_events.jsonl` vào một `LocalKafkaBroker` (topic `"logix.public.cod_shipments"`, 6 partitions).
    - **Chặng 1 (Golden Run):** Broker mới + `CodSinkTable(mode="merge")`, gọi `consume_batch_with_sink(..., crash_after_n=None)`. Ghi lại `golden_count`, `golden_total_cod_vnd`, `golden_sha256`.
    - **Chặng 2 (Merge Crash & Replay):** Broker mới + `CodSinkTable(mode="merge")`. Gọi `consume_batch_with_sink(..., crash_after_n=crash_after_n)` bên trong `try ... except SimulatedCrashError:`; ngay trong khối `except`, gọi lại `consume_batch_with_sink(..., crash_after_n=None)` để replay từ offset chưa commit (`0`).
    - **Chặng 3 (Append Crash & Replay):** Làm tương tự Chặng 2 nhưng dùng `CodSinkTable(mode="append")`.
@@ -112,7 +112,7 @@ Append đã có 12 dòng và tổng 7.850.000 đồng ngay cả khi không crash
 
 ### Kiểm chứng Milestone 3
 ```bash
-python tools/test_lab.py tests/autograder/test_lab.py -k "m3" -v
+python lab/tools/test_lab.py lab/tests/autograder/test_lab.py -k "m3" -v
 ```
 Kỳ vọng: **2/2 PASSED**.
 
@@ -132,7 +132,7 @@ Diễn tập phát hiện WAL retention phình to khi dừng connector mà quên
 
 ### Kiểm chứng Milestone 4
 ```bash
-python tools/test_lab.py tests/autograder/test_lab.py -k "m4" -v
+python lab/tools/test_lab.py lab/tests/autograder/test_lab.py -k "m4" -v
 ```
 Kỳ vọng: **1/1 PASSED**.
 
@@ -154,7 +154,7 @@ Cài đặt bộ kiểm duyệt tương thích `BACKWARD` trong Schema Registry:
 
 ### Kiểm chứng toàn bộ Core Tasks (17:22–17:35 Buffer (13 phút))
 ```bash
-python tools/test_lab.py tests/autograder/ -v
+python lab/tools/test_lab.py lab/tests/autograder/ -v
 ```
 **Đích đến:** `10 passed`! Chụp kết quả terminal chuẩn bị cho phiên Live Verification lúc `17:35`.
 
@@ -175,24 +175,24 @@ Dành cho học viên hoàn thành sớm trước `17:20` hoặc tự nghiên c�
 PowerShell:
 
 ```powershell
-python tools/test_lab.py tests/autograder -q  2>&1 | Tee-Object -FilePath results/pytest-core.txt
-python tools/test_lab.py tests/test_edge_cases.py tests/test_frozen.py -q 2>&1 | Tee-Object -FilePath results/pytest-edge.txt
+python lab/tools/test_lab.py lab/tests/autograder -q  2>&1 | Tee-Object -FilePath lab/results/pytest-core.txt
+python lab/tools/test_lab.py lab/tests/test_edge_cases.py lab/tests/test_frozen.py -q 2>&1 | Tee-Object -FilePath lab/results/pytest-edge.txt
 ```
 
 Bash:
 
 ```bash
 set -o pipefail
-python tools/test_lab.py tests/autograder -q  2>&1 | tee results/pytest-core.txt
-python tools/test_lab.py tests/test_edge_cases.py tests/test_frozen.py -q 2>&1 | tee results/pytest-edge.txt
+python lab/tools/test_lab.py lab/tests/autograder -q  2>&1 | tee lab/results/pytest-core.txt
+python lab/tools/test_lab.py lab/tests/test_edge_cases.py lab/tests/test_frozen.py -q 2>&1 | tee lab/results/pytest-edge.txt
 ```
 
 Đọc summary và exit code; Tee-Object/tee chỉ lưu output, không biến test lỗi thành đạt. Khi chọn test không khớp sẽ có deselected, không phải minh chứng đã hoàn thành milestone.
 
-Xem [SUBMISSION.md](../SUBMISSION.md) để đặt tên repo/báo cáo và nộp link LMS; [RUBRIC.md](../RUBRIC.md) quyết định điểm, [RULES.md](../RULES.md) quy định AI và bằng chứng. Hạn nộp 23:59 GMT+7 ngày lab; kiểm tra tại lớp đến 18:00 không thay deadline nộp.
+Xem [docs/SUBMISSION.md](SUBMISSION.md) để đặt tên repo/báo cáo và nộp link LMS; [docs/RUBRIC.md](RUBRIC.md) quyết định điểm, [docs/RULES.md](RULES.md) quy định AI và bằng chứng. Hạn nộp 23:59 GMT+7 ngày lab; kiểm tra tại lớp đến 18:00 không thay deadline nộp.
 
 ## Đọc hướng dẫn offline và kiểm tra file khóa
 
 Mở [bản HTML](guide/index.html) trực tiếp trên máy, giữ ba file trong guide cùng nhau. Bản HTML có mục lục, tìm nội dung tiếng Việt có/không dấu, sáng/tối, sao chép lệnh, checklist tự theo dõi, mô phỏng và chế độ in. Các mô phỏng chỉ giải thích khái niệm, không chạy code bài làm hoặc tạo log nộp.
 
-Trước khi bắt đầu và trước khi nộp, chạy `python tools/check_frozen.py`. Kết quả FROZEN OK phải có đủ số file được khóa; nếu CHANGED/MISSING/INVALID, khôi phục từ bản đề và báo TA nếu cần. Không sửa config/FROZEN.sha256. Pytest cũng kiểm trước khi thu thập test, nên lỗi FROZEN phải được xử lý trước khi xem lỗi TODO. Quy định điểm 0 khi sửa file khóa để thay đổi phép chấm nằm trong [RULES.md](../RULES.md).
+Trước khi bắt đầu và trước khi nộp, chạy `python lab/tools/check_frozen.py`. Kết quả FROZEN OK phải có đủ số file được khóa; nếu CHANGED/MISSING/INVALID, khôi phục từ bản đề và báo TA nếu cần. Không sửa lab/config/FROZEN.sha256. Pytest cũng kiểm trước khi thu thập test, nên lỗi FROZEN phải được xử lý trước khi xem lỗi TODO. Quy định điểm 0 khi sửa file khóa để thay đổi phép chấm nằm trong [docs/RULES.md](RULES.md).

@@ -14,7 +14,7 @@
 ## Điều kiện đạt và mất điểm
 
 Đạt bài khi ít nhất 75/100 điểm chính và M3 đạt đủ cả hai tiêu chí crash/replay. Bonus không thay thế điều kiện bắt buộc.
-Thiếu hoặc sai hành vi/bằng chứng của tiêu chí nào thì không đạt phần điểm tương ứng; TA ghi rõ lý do. Log do chạy thật tạo ra; không hard-code output để qua test. Sửa engine, raw-data hoặc bộ test làm kết quả không còn hợp lệ để chấm; khôi phục bản được cấp và chạy lại, báo TA nếu phát hiện lỗi hạ tầng. Sao chép, làm thay và số liệu giả xử lý theo [RULES.md](RULES.md) và quy định lớp.
+Thiếu hoặc sai hành vi/bằng chứng của tiêu chí nào thì không đạt phần điểm tương ứng; TA ghi rõ lý do. Log do chạy thật tạo ra; không hard-code output để qua test. Sửa engine, raw-data hoặc bộ test làm kết quả không còn hợp lệ để chấm; khôi phục bản được cấp và chạy lại, báo TA nếu phát hiện lỗi hạ tầng. Sao chép, làm thay và số liệu giả xử lý theo [docs/RULES.md](RULES.md) và quy định lớp.
 
 ## Stretch và điểm cộng
 
@@ -23,4 +23,4 @@ Không tính phát biểu, giơ tay hay pitching thành điểm bonus của lab.
 
 ## Điều kiện FROZEN như Lab17
 
-Sửa file khóa trong config/FROZEN.sha256 hoặc sửa manifest để làm thay đổi phép đo/kiểm/chấm bị **0 điểm toàn bài**. Trước khi nộp chạy `python tools/check_frozen.py`; pytest tự dừng nếu phát hiện thay đổi. TA phải đối chiếu bản phát hành tin cậy theo [RULES.md](RULES.md). Việc kiểm hash không cộng điểm và không thay đổi tổng 100 điểm hoặc phần bonus của bài.
+Sửa file khóa trong lab/config/FROZEN.sha256 hoặc sửa manifest để làm thay đổi phép đo/kiểm/chấm bị **0 điểm toàn bài**. Trước khi nộp chạy `python lab/tools/check_frozen.py`; pytest tự dừng nếu phát hiện thay đổi. TA phải đối chiếu bản phát hành tin cậy theo [docs/RULES.md](RULES.md). Việc kiểm hash không cộng điểm và không thay đổi tổng 100 điểm hoặc phần bonus của bài.

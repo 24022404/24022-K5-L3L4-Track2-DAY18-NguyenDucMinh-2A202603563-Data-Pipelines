@@ -8,7 +8,7 @@ Complete the 7 numbered TODO functions across the 5 Core Milestones:
 - Milestone 5 (Core): check_schema_evolution_backward
 
 Run smoke test anytime:
-    python3 src/template.py
+    python lab/src/template.py
 """
 
 from __future__ import annotations

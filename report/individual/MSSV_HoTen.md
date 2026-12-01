@@ -17,7 +17,7 @@ Mô tả luồng làm bài, checkpoint đã hoàn thành và giới hạn của 
 
 ## 3. Kết quả và bằng chứng
 
-Dẫn đến code `../../src/template.py` và log đã tạo trong `../../results/`. Không thay hướng dẫn bằng số mẫu của đề nếu chưa chạy ra kết quả đó.
+Dẫn đến code `../../lab/src/template.py` và log đã tạo trong `../../lab/results`. Không thay hướng dẫn bằng số mẫu của đề nếu chưa chạy ra kết quả đó.
 
 ### M1 — Delete Visibility
 
@@ -53,7 +53,7 @@ Ghi lỗi thực tế, cách tái hiện, sửa đổi và kiểm tra lại.
 
 ## 6. Tự đánh giá và sử dụng AI
 
-Đối chiếu từng CP với RUBRIC.md, nêu phần chưa đạt. Ghi công cụ AI, mục đích sử dụng và việc bạn đã tự kiểm chứng.
+Đối chiếu từng CP với docs/RUBRIC.md, nêu phần chưa đạt. Ghi công cụ AI, mục đích sử dụng và việc bạn đã tự kiểm chứng.
 
 ## 7. Tài liệu tham khảo
 

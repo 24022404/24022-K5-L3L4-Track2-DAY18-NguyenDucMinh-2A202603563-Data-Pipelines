@@ -5,8 +5,8 @@ Buổi thực hành theo đề: 02/12/2026, 15:45–17:35 GMT+7 (110 phút); ki�
 
 ## Bạn sẽ làm ra gì?
 
-Bạn hoàn thiện `src/template.py` trên dữ liệu tổng hợp LogiX-VN, giữ kết quả tự kiểm và tự viết báo cáo `report/individual/MSSV_HoTen.md`. Trọng tâm là chứng minh dữ liệu vẫn đúng sau consumer crash và replay.
-Mỗi checkpoint có sản phẩm và dấu hiệu hoàn thành trong [CHECKPOINTS.md](CHECKPOINTS.md). Điểm và bằng chứng nằm ở [RUBRIC.md](RUBRIC.md).
+Bạn hoàn thiện `lab/src/template.py` trên dữ liệu tổng hợp LogiX-VN, giữ kết quả tự kiểm và tự viết báo cáo `report/individual/MSSV_HoTen.md`. Trọng tâm là chứng minh dữ liệu vẫn đúng sau consumer crash và replay.
+Mỗi checkpoint có sản phẩm và dấu hiệu hoàn thành trong [docs/CHECKPOINTS.md](docs/CHECKPOINTS.md). Điểm và bằng chứng nằm ở [docs/RUBRIC.md](docs/RUBRIC.md).
 
 ## Chuẩn bị và bắt đầu
 
@@ -21,9 +21,9 @@ python -m venv .venv
 Kích hoạt môi trường trước khi cài dependency. PowerShell dùng `.venv\Scripts\Activate.ps1`; Bash dùng `source .venv/bin/activate` trên Linux/macOS hoặc `source .venv/Scripts/activate` trên Git Bash/Windows. Sau khi kích hoạt, chạy:
 
 ```bash
-python -m pip install -r config/requirements.txt
-python src/template.py
-python tools/test_lab.py tests/autograder -q
+python -m pip install -r lab/config/requirements.txt
+python lab/src/template.py
+python lab/tools/test_lab.py lab/tests/autograder -q
 ```
 
 Nếu PowerShell chặn activation, dùng trực tiếp `.venv\Scripts\python.exe` cho các lệnh Python. Starter smoke phải kết thúc không crash; test chức năng ban đầu chưa đạt vì các TODO chưa được làm. Pytest mặc định kiểm **bài học viên**.
@@ -31,18 +31,13 @@ Nếu PowerShell chặn activation, dùng trực tiếp `.venv\Scripts\python.ex
 ## Cấu trúc và phạm vi chỉnh sửa
 
 ```text
-README.md / CHECKPOINTS.md / RUBRIC.md / RULES.md / SUBMISSION.md
-src/                 # template.py là bài làm; engine được cấp
-tests/               # autograder, test biên và test FROZEN
-config/              # dependency, cấu hình pytest và FROZEN.sha256
-docs/                # hướng dẫn, HTML offline và tài liệu tham khảo
-raw-data/            # dữ liệu tổng hợp dùng chung
-report/individual/   # mẫu báo cáo phải đổi tên
-results/             # log và bằng chứng chạy bài
-tools/               # lệnh kiểm FROZEN, chạy test và dựng HTML
+README.md
+docs/                # checkpoint, rubric, quy định, hướng dẫn và HTML offline
+lab/                 # code, dữ liệu, cấu hình, test, công cụ và kết quả
+report/individual/   # báo cáo cá nhân theo MSSV_HoTen.md
 ```
 
-Chỉ sửa `src/template.py`; giữ `pipeline_engine.py`, dữ liệu và bộ kiểm thử. Đọc [hướng dẫn](docs/student_guide.md), làm [bài tập](docs/exercises.md), rồi đối chiếu [luật](RULES.md) và [cách nộp](SUBMISSION.md).
+Chỉ sửa `lab/src/template.py`; giữ `pipeline_engine.py`, dữ liệu và bộ kiểm thử. Đọc [hướng dẫn](docs/student_guide.md), làm [bài tập](docs/exercises.md), rồi đối chiếu [luật](docs/RULES.md) và [cách nộp](docs/SUBMISSION.md).
 
 ## Hướng dẫn HTML offline và tự kiểm FROZEN
 
@@ -51,10 +46,10 @@ Mở [docs/guide/index.html](docs/guide/index.html) trực tiếp trong trình d
 Trước khi chạy test và trước khi nộp, kiểm file khóa:
 
 ```bash
-python tools/check_frozen.py
+python lab/tools/check_frozen.py
 ```
 
-FROZEN OK cho biết các file trong [config/FROZEN.sha256](config/FROZEN.sha256) khớp bản phát hành. Pytest cũng kiểm FROZEN trước khi thu thập test; nếu file khóa bị sửa/mất hoặc manifest hỏng, pytest dừng và chỉ rõ file cần khôi phục. Code học viên trong src/template.py, báo cáo và results không nằm trong danh sách khóa.
+FROZEN OK cho biết các file trong [lab/config/FROZEN.sha256](lab/config/FROZEN.sha256) khớp bản phát hành. Pytest cũng kiểm FROZEN trước khi thu thập test; nếu file khóa bị sửa/mất hoặc manifest hỏng, pytest dừng và chỉ rõ file cần khôi phục. Code học viên trong lab/src/template.py, báo cáo và results không nằm trong danh sách khóa.
 
 ## Giới hạn mô phỏng
 
@@ -67,13 +62,27 @@ Nguồn quy ước: [skeleton-lab](https://github.com/khvavuong/skeleton-lab) v�
 Tên repo đề bài là `K5-L3L4-Track2-Day18-Data-Pipelines` theo quy ước trên.
 
 
+## Bên trong thư mục lab
+
+```text
+lab/
+├── src/             # chỉ sửa template.py khi làm bài
+├── raw-data/        # dữ liệu tổng hợp
+├── tests/           # autograder và kiểm tra biên/FROZEN
+├── config/          # requirements.txt, pytest.ini, FROZEN.sha256
+├── tools/           # chạy test, kiểm FROZEN, dựng HTML
+└── results/         # log và manifest do học viên tạo
+```
+
+Code học viên nằm tại lab/src/template.py. Bộ test và dữ liệu được cấp giữ trong lab; hướng dẫn và quy định ở docs. Báo cáo vẫn dùng report/individual/MSSV_HoTen.md tại root repo để giữ quy ước nộp bài.
+
 ## Các lệnh thường dùng
 
 ```bash
-python tools/check_frozen.py
-python src/template.py
-python tools/test_lab.py tests/autograder -q
-python tools/test_lab.py tests/test_edge_cases.py tests/test_frozen.py -q
+python lab/tools/check_frozen.py
+python lab/src/template.py
+python lab/tools/test_lab.py lab/tests/autograder -q
+python lab/tools/test_lab.py lab/tests/test_edge_cases.py lab/tests/test_frozen.py -q
 ```
 
-tools/test_lab.py tự chọn config/pytest.ini và root repo. Dùng lệnh này khi tự kiểm để có cùng cấu hình trên Windows và Linux; pytest luôn kiểm bài học viên trừ khi coach chọn reference trong bản supporter. Học viên chỉ sửa src/template.py, báo cáo và kết quả theo RULES.md.
+lab/tools/test_lab.py tự chọn lab/config/pytest.ini và root repo. Dùng lệnh này khi tự kiểm để có cùng cấu hình trên Windows và Linux; pytest luôn kiểm bài học viên trừ khi coach chọn reference trong bản supporter. Học viên chỉ sửa lab/src/template.py, báo cáo và kết quả theo docs/RULES.md.

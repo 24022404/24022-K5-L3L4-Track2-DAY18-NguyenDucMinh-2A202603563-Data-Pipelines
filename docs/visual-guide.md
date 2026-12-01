@@ -16,5 +16,5 @@ Slider crash/replay dùng dữ liệu CDC được cấp để đối chiếu me
 
 ## Cập nhật dành cho coach
 
-HTML được dựng từ README, checkpoint, hướng dẫn, bài tập, rubric, luật, submission, mẫu báo cáo và tài liệu giới hạn mô phỏng. Sau khi sửa tài liệu nguồn được phê duyệt, chạy `python tools/build_guide.py`. Bộ dựng dùng thư viện chuẩn Python và dữ liệu local; chạy từ bất kỳ thư mục nào cũng tìm đúng root.
-Tài nguyên guide và bộ dựng thuộc FROZEN. Chỉ coach cập nhật manifest khi phát hành bản đề mới; học viên không dựng lại guide hoặc tự cập nhật hash. Không đóng băng src/template.py, báo cáo hoặc kết quả của học viên.
+HTML được dựng từ README, checkpoint, hướng dẫn, bài tập, rubric, luật, submission, mẫu báo cáo và tài liệu giới hạn mô phỏng. Sau khi sửa tài liệu nguồn được phê duyệt, chạy `python lab/tools/build_guide.py`. Bộ dựng dùng thư viện chuẩn Python và dữ liệu local; chạy từ bất kỳ thư mục nào cũng tìm đúng root.
+Tài nguyên guide và bộ dựng thuộc FROZEN. Chỉ coach cập nhật manifest khi phát hành bản đề mới; học viên không dựng lại guide hoặc tự cập nhật hash. Không đóng băng lab/src/template.py, báo cáo hoặc kết quả của học viên.

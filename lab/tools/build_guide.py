@@ -8,17 +8,17 @@ from pathlib import Path
 import re
 import unicodedata
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 DAY = 18
 PAGES = [
     ("start", "Bắt đầu", "README.md"),
-    ("checkpoints", "Các checkpoint", "CHECKPOINTS.md"),
+    ("checkpoints", "Các checkpoint", "docs/CHECKPOINTS.md"),
     ("walkthrough", "Hướng dẫn từng bước", "docs/student_guide.md"),
     ("exercises", "Bài tập", "docs/exercises.md"),
     ("demo", "Mô phỏng minh họa", None),
-    ("rubric", "Rubric và điểm", "RUBRIC.md"),
-    ("rules", "Quy định và FROZEN", "RULES.md"),
-    ("submit", "Đặt tên và nộp bài", "SUBMISSION.md"),
+    ("rubric", "Rubric và điểm", "docs/RUBRIC.md"),
+    ("rules", "Quy định và FROZEN", "docs/RULES.md"),
+    ("submit", "Đặt tên và nộp bài", "docs/SUBMISSION.md"),
     ("report", "Mẫu báo cáo", "report/individual/MSSV_HoTen.md"),
     ("references", "Giới hạn mô phỏng", "docs/references/README.md"),
 ]
@@ -176,7 +176,7 @@ def main():
         articles.append(f'<article class="page" id="{key}" data-title="{escape(title, quote=True)}">{provenance}{content}<p class="page-end">Lab {DAY} · Hướng dẫn offline · Các ô checklist chỉ giúp tự theo dõi, không xác nhận điểm.</p></article>')
     data = {"day":DAY}
     if DAY == 18:
-        data["events"] = [json.loads(line) for line in (ROOT/"raw-data/logix_cod_events.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+        data["events"] = [json.loads(line) for line in (ROOT/"lab/raw-data/logix_cod_events.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
     encoded = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     label = "Data Pipelines" if DAY == 18 else "Lakehouse & AI Data"
     navigation = "\n".join(nav)
