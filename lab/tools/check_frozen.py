@@ -7,7 +7,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 
-LOCKED_PATHS = ('docs/guide/app.js', 'docs/guide/index.html', 'docs/guide/styles.css', 'lab/config/pytest.ini', 'lab/config/requirements.txt', 'lab/raw-data/logix_cod_events.jsonl', 'lab/raw-data/logix_shipments_seed.json', 'lab/raw-data/schema_versions.json', 'lab/src/pipeline_engine.py', 'lab/tests/autograder/test_lab.py', 'lab/tests/conftest.py', 'lab/tests/test_edge_cases.py', 'lab/tests/test_frozen.py', 'lab/tools/build_guide.py', 'lab/tools/check_frozen.py', 'lab/tools/test_lab.py')
+LOCKED_PATHS = ('docs/guide/app.js', 'docs/guide/index.html', 'docs/guide/styles.css', 'lab/config/pytest.ini', 'lab/config/requirements.txt', 'lab/raw-data/logix_cod_events.jsonl', 'lab/raw-data/logix_shipments_seed.json', 'lab/raw-data/schema_versions.json', 'lab/src/pipeline_engine.py', 'lab/tests/autograder/test_lab.py', 'lab/tests/conftest.py', 'lab/tests/test_content_scope.py', 'lab/tests/test_edge_cases.py', 'lab/tests/test_frozen.py', 'lab/tools/build_guide.py', 'lab/tools/check_frozen.py', 'lab/tools/test_lab.py')
 
 
 def verify(root: Path | None = None) -> dict:

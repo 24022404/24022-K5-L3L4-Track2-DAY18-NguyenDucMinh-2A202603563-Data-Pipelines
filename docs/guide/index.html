@@ -46,7 +46,7 @@ report/individual/   # báo cáo cá nhân theo MSSV_HoTen.md</code></pre></div>
 ├── tests/           # autograder và kiểm tra biên/FROZEN
 ├── config/          # requirements.txt, pytest.ini, FROZEN.sha256
 ├── tools/           # chạy test, kiểm FROZEN, dựng HTML
-└── results/         # log và manifest do học viên tạo</code></pre></div>
+└── results/         # log kiểm thử do học viên tạo</code></pre></div>
 <p>Code học viên nằm tại lab/src/template.py. Bộ test và dữ liệu được cấp giữ trong lab; hướng dẫn và quy định ở docs. Báo cáo vẫn dùng report/individual/MSSV_HoTen.md tại root repo để giữ quy ước nộp bài.</p>
 <h2 id="start-cac-lenh-thuong-dung-9">Các lệnh thường dùng</h2>
 <div class="codebox"><button class="copy" type="button" aria-live="polite">Sao chép</button><pre><code>python lab/tools/check_frozen.py
@@ -476,7 +476,7 @@ python lab/tools/test_lab.py lab/tests/test_edge_cases.py lab/tests/test_frozen.
 </li>
 <li>Báo cáo đổi tên thành <code>report/individual/MSSV_HoTen.md</code>: cách làm, kết quả, bằng chứng, quyết định kỹ thuật, khó khăn, tự đánh giá và tài liệu tham khảo.
 </li>
-<li>Log chạy thật trong <code>lab/results/pytest-core.txt</code> và <code>lab/results/pytest-edge.txt</code>; nếu làm stretch, thêm <code>lab/results/pytest-stretch.txt</code>. Đọc cả summary và lỗi, không sửa tay output.
+<li>Log chạy thật trong <code>lab/results/pytest-core.txt</code> và <code>lab/results/pytest-edge.txt</code>. Phần Docker/dbt tham khảo không yêu cầu log pytest stretch. Đọc cả summary và lỗi, không sửa tay output.
 </li>
 <li>Báo cáo M3 dẫn đủ bốn lượt đối chứng và phân biệt sai số do append với sai số tăng thêm do replay.
 </li></ol>

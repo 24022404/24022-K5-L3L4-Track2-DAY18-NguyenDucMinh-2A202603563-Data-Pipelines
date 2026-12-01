@@ -76,52 +76,33 @@
   document.getElementById("print").onclick = () => window.print();
   const data = JSON.parse(document.getElementById("demo-data").textContent);
   const number = value => value.toLocaleString("vi-VN");
-  if (data.day === 18) {
-    const ordered = data.events.map((event, index) => ({ event, index })).sort((a, b) => ((a.event.value && a.event.value.lsn) || 1e9) - ((b.event.value && b.event.value.lsn) || 1e9) || a.index - b.index).map(item => item.event);
-    const crash = document.getElementById("crash-after"); crash.max = ordered.length;
-    function totals(messages, mode) {
-      const rows = new Map(), deleted = new Map(), appended = [];
-      messages.forEach(message => {
-        const value = message.value;
-        if (!value) return;
-        if (mode === "append") { if (["c", "u", "r"].includes(value.op)) appended.push(value.after); return; }
-        const key = message.key;
-        if (value.op === "d") { deleted.set(key, Math.max(deleted.get(key) || -1, value.lsn)); const previous = rows.get(key); if (previous && previous.lsn <= value.lsn) rows.delete(key); }
-        else if (["c", "u", "r"].includes(value.op) && value.lsn > (deleted.get(key) || -1)) { const previous = rows.get(key); if (!previous || previous.lsn <= value.lsn) rows.set(key, { row: value.after, lsn: value.lsn }); }
-      });
-      const output = mode === "append" ? appended : Array.from(rows.values()).map(value => value.row);
-      return { count: output.length, cod: output.reduce((sum, row) => sum + row.cod_amount_vnd, 0) };
-    }
-    function drawReplay() {
-      const count = Number(crash.value), replayed = ordered.slice(0, count).concat(ordered);
-      const baseline = totals(ordered, "append"), append = totals(replayed, "append"), merge = totals(replayed, "merge");
-      document.getElementById("crash-value").textContent = count;
-      document.getElementById("merge-count").textContent = number(merge.count);
-      document.getElementById("merge-cod").textContent = number(merge.cod) + " đồng";
-      document.getElementById("baseline-count").textContent = number(baseline.count);
-      document.getElementById("baseline-cod").textContent = number(baseline.cod) + " đồng";
-      document.getElementById("append-count").textContent = number(append.count);
-      document.getElementById("append-cod").textContent = number(append.cod) + " đồng";
-      document.getElementById("replay-note").textContent = "Replay " + count + " thông điệp làm append tăng " + (append.count - baseline.count) + " dòng so với append không crash. Delete và tombstone không tạo dòng append.";
-    }
-    crash.oninput = drawReplay; drawReplay();
-  } else {
-    const phases = [
-      { latest: true, prior: true, file: true, note: "Trước delete: chunk đang nằm trong snapshot hiện hành, snapshot đã ghim và file dữ liệu." },
-      { latest: false, prior: true, file: true, note: "Logical delete chỉ thay đổi phiên bản nhìn thấy. Snapshot cũ vẫn tham chiếu file dữ liệu." },
-      { latest: false, prior: false, file: true, note: "Expire loại snapshot cũ khỏi metadata hiện hành. File chưa được dọn nên vẫn nằm trên đĩa." },
-      { latest: false, prior: false, file: false, note: "Cleanup xóa file mồ côi khi không còn snapshot sống nào tham chiếu nó. Đây là mô phỏng với file chứa riêng chunk thu hồi." }
-    ];
-    function drawPhase(index) {
-      const state = phases[index];
-      ["latest", "prior", "file"].forEach(key => { const output = document.getElementById("state-" + key); output.textContent = state[key] ? "Còn" : "Không còn"; output.className = state[key] ? "yes" : "no"; });
-      document.getElementById("phase-note").textContent = state.note;
-      document.querySelectorAll("[data-phase]").forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.phase) === index)));
-    }
-    document.querySelectorAll("[data-phase]").forEach(button => { button.onclick = () => drawPhase(Number(button.dataset.phase)); }); drawPhase(1);
-    const changed = document.getElementById("changed-chunks"), cutover = document.getElementById("cutover");
-    function drawEmbedding() { const value = Number(changed.value), extra = cutover.checked ? 8 : 0; document.getElementById("changed-value").textContent = value; document.getElementById("embed-initial").textContent = "8"; document.getElementById("embed-incremental").textContent = value; document.getElementById("embed-cutover").textContent = extra; document.getElementById("embedding-note").textContent = "Giữ " + (8 + value + extra) + " hàng vector: 8 ban đầu + " + value + " chunk đổi hash" + (extra ? " + 8 vector 128d khi cutover." : ". Chưa chuyển dimension nên không có lượt 128d."); }
-    changed.oninput = drawEmbedding; cutover.onchange = drawEmbedding; drawEmbedding();
+  const ordered = data.events.map((event, index) => ({ event, index })).sort((a, b) => ((a.event.value && a.event.value.lsn) || 1e9) - ((b.event.value && b.event.value.lsn) || 1e9) || a.index - b.index).map(item => item.event);
+  const crash = document.getElementById("crash-after"); crash.max = ordered.length;
+  function totals(messages, mode) {
+    const rows = new Map(), deleted = new Map(), appended = [];
+    messages.forEach(message => {
+      const value = message.value;
+      if (!value) return;
+      if (mode === "append") { if (["c", "u", "r"].includes(value.op)) appended.push(value.after); return; }
+      const key = message.key;
+      if (value.op === "d") { deleted.set(key, Math.max(deleted.get(key) || -1, value.lsn)); const previous = rows.get(key); if (previous && previous.lsn <= value.lsn) rows.delete(key); }
+      else if (["c", "u", "r"].includes(value.op) && value.lsn > (deleted.get(key) || -1)) { const previous = rows.get(key); if (!previous || previous.lsn <= value.lsn) rows.set(key, { row: value.after, lsn: value.lsn }); }
+    });
+    const output = mode === "append" ? appended : Array.from(rows.values()).map(value => value.row);
+    return { count: output.length, cod: output.reduce((sum, row) => sum + row.cod_amount_vnd, 0) };
   }
+  function drawReplay() {
+    const count = Number(crash.value), replayed = ordered.slice(0, count).concat(ordered);
+    const baseline = totals(ordered, "append"), append = totals(replayed, "append"), merge = totals(replayed, "merge");
+    document.getElementById("crash-value").textContent = count;
+    document.getElementById("merge-count").textContent = number(merge.count);
+    document.getElementById("merge-cod").textContent = number(merge.cod) + " đồng";
+    document.getElementById("baseline-count").textContent = number(baseline.count);
+    document.getElementById("baseline-cod").textContent = number(baseline.cod) + " đồng";
+    document.getElementById("append-count").textContent = number(append.count);
+    document.getElementById("append-cod").textContent = number(append.cod) + " đồng";
+    document.getElementById("replay-note").textContent = "Replay " + count + " thông điệp làm append tăng " + (append.count - baseline.count) + " dòng so với append không crash. Delete và tombstone không tạo dòng append.";
+  }
+  crash.oninput = drawReplay; drawReplay();
   fromHash(false);
 }());

@@ -9,7 +9,7 @@ Ví dụ: `K5-L3L4-Track2-DAY18-NguyenVanAn-20241234-Data-Pipelines`. Dùng tên
 
 1. Code tự làm trong `lab/src/template.py`, giữ nguyên tên hàm và chữ ký hàm được cấp.
 2. Báo cáo đổi tên thành `report/individual/MSSV_HoTen.md`: cách làm, kết quả, bằng chứng, quyết định kỹ thuật, khó khăn, tự đánh giá và tài liệu tham khảo.
-3. Log chạy thật trong `lab/results/pytest-core.txt` và `lab/results/pytest-edge.txt`; nếu làm stretch, thêm `lab/results/pytest-stretch.txt`. Đọc cả summary và lỗi, không sửa tay output.
+3. Log chạy thật trong `lab/results/pytest-core.txt` và `lab/results/pytest-edge.txt`. Phần Docker/dbt tham khảo không yêu cầu log pytest stretch. Đọc cả summary và lỗi, không sửa tay output.
 4. Báo cáo M3 dẫn đủ bốn lượt đối chứng và phân biệt sai số do append với sai số tăng thêm do replay.
 
 ## Kiểm tra trước khi nộp

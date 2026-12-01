@@ -71,7 +71,7 @@ lab/
 ├── tests/           # autograder và kiểm tra biên/FROZEN
 ├── config/          # requirements.txt, pytest.ini, FROZEN.sha256
 ├── tools/           # chạy test, kiểm FROZEN, dựng HTML
-└── results/         # log và manifest do học viên tạo
+└── results/         # log kiểm thử do học viên tạo
 ```
 
 Code học viên nằm tại lab/src/template.py. Bộ test và dữ liệu được cấp giữ trong lab; hướng dẫn và quy định ở docs. Báo cáo vẫn dùng report/individual/MSSV_HoTen.md tại root repo để giữ quy ước nộp bài.
