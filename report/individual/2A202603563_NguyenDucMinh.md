@@ -65,28 +65,28 @@ Nếu đọc phần tham khảo, giải thích publication, replication slot, Ou
 ## 4. Quyết định kỹ thuật
 
 
-Chọn một quyết định ảnh hưởng kết quả, giải thích đầu vào/đầu ra và đánh đổi. Phân biệt khái niệm production với phần engine mô phỏng.
+Quyết định: ghi sink trước, commit offset sau, và không commit trong `finally`. Đầu vào là các sự kiện chưa commit; nếu crash thì offset chưa tăng nên lần sau replay lại từ đầu, sự kiện không bị mất. Đánh đổi: sự kiện có thể bị xử lý lại, nên sink phải chịu được lặp lại: merge (ghi đè theo mã vận đơn) thì an toàn, append thì thừa dòng (16 so với 12). Đây là engine mô phỏng; Kafka thật cũng dùng offset nhưng chạy phân tán.
 
 ## 5. Khó khăn và cách xử lý
 
 
-Ghi lỗi thực tế, cách tái hiện, sửa đổi và kiểm tra lại.
+Lỗi 1: chạy `git am` với đường dẫn mẫu `/đường/dẫn/p18/*.patch` nên báo không tìm thấy file; sửa bằng cách dùng đúng đường dẫn `p18/*.patch`, sau đó 6 commit được áp dụng. Lỗi 2: chạy test báo `No module named pytest`; sửa bằng `python -m pip install pytest==8.4.2`, sau đó test đạt 10 passed và 18 passed.
 
 ## 6. Tự đánh giá và sử dụng AI
 
 
-Đối chiếu từng CP với docs/RUBRIC.md, nêu phần chưa đạt. Ghi công cụ AI, mục đích sử dụng và việc bạn đã tự kiểm chứng.
+Tự đánh giá: đủ CP1–CP5 theo RUBRIC (test M1–M5 đều đạt), chưa làm phần Docker/dbt tham khảo vì không có điểm.
 
 Dùng Claude để viết code các hàm; sau đó tôi tự chạy kiểm tra trên máy local (check_frozen.py, 10 passed và 18 passed).
 
 ## 7. Tài liệu tham khảo
 
 
-Liệt kê nguồn và phần tham khảo, hoặc ghi không dùng nguồn ngoài.
+Tài liệu đề bài trong repo (`docs/`: student_guide, CHECKPOINTS, RUBRIC) và Claude (dùng để viết code và hỏi khái niệm). Không dùng nguồn ngoài khác.
 
 
 ---
-## PHỤ LỤC — Số liệu thật từ lần chạy (chỉ là dữ liệu; hãy tự viết phần giải thích ở các mục trên bằng lời của bạn)
+## PHỤ LỤC — Số liệu thật từ lần chạy (số liệu chạy thật)
 
 Log: `lab/results/pytest-core.txt` (10 passed), `lab/results/pytest-edge.txt` (18 passed). `check_frozen.py`: FROZEN OK 17/17.
 
