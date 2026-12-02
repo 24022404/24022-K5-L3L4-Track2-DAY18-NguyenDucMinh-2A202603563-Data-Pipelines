@@ -4,12 +4,12 @@
 
 ## 1. Thông tin
 
-- Họ và tên:
-- MSSV:
-- Lớp:
-- Repo bài nộp:
-- Commit được nộp:
-- Python, hệ điều hành và phiên bản dependency thực tế:
+- Họ và tên: Nguyễn Đức Minh
+- MSSV: 2A202603563
+- Lớp: L3-Track2
+- Repo bài nộp: ducminhnwork/K5-L3L4-Track2-DAY18-NguyenDucMinh-2A202603563-Data-Pipelines
+- Commit được nộp: (điền sau khi push: `git rev-parse --short HEAD`)
+- Python, hệ điều hành và phiên bản dependency thực tế: (điền: `python --version`, Windows, pytest 8.4.2)
 
 ## 2. Tóm tắt cách làm
 
@@ -58,3 +58,21 @@ Ghi lỗi thực tế, cách tái hiện, sửa đổi và kiểm tra lại.
 ## 7. Tài liệu tham khảo
 
 Liệt kê nguồn và phần tham khảo, hoặc ghi không dùng nguồn ngoài.
+
+
+---
+## PHỤ LỤC — Số liệu thật từ lần chạy (chỉ là dữ liệu; hãy tự viết phần giải thích ở các mục trên bằng lời của bạn)
+
+Log: `lab/results/pytest-core.txt` (10 passed), `lab/results/pytest-edge.txt` (18 passed). `check_frozen.py`: FROZEN OK 17/17.
+
+| M3 | Số dòng | Tổng COD (VND) | SHA-256 (8 ký tự đầu) |
+|---|---:|---:|---|
+| Golden (merge, không crash) | 5 | 2.650.000 | f5f29671 |
+| Merge, crash sau 4 + replay | 5 | 2.650.000 | f5f29671 (khớp golden) |
+| Append, không crash | 12 | 7.850.000 | 36500a95 |
+| Append, crash sau 4 + replay | 16 | 10.900.000 | dee53df5 |
+
+- Append có sẵn 12 dòng dù không crash (lưu cả lần cập nhật); replay thêm đúng 4 dòng (`replay_extra_rows = 4`).
+- M1: batch thấy 9 vận đơn, không có LX-DEL-001, không thấy DELIVERY_FAILED; CDC của LX-HOP-001: CREATED → IN_TRANSIT → DELIVERY_FAILED → COD_COLLECTED, có 1 delete + 1 tombstone.
+- M4: lag khi connector dừng = 50.918 byte (> 32.768); sau heartbeat = 0; sau drop slot + reclaim = 0.
+- M5: v1, v2 chấp nhận; v3 bị từ chối (`customs_clearance_code`), v4 bị từ chối (`cod_amount_vnd`).
