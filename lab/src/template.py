@@ -121,8 +121,21 @@ def write_order_and_outbox_atomic(
     Return True on commit.
     """
     # TODO 2: Replace placeholder with atomic transaction implementation.
-    _ = (db, order, event_id, event_type, fail_after_order)
-    return False
+    # Cả hai lần ghi nằm trong một transaction: lỗi ở giữa thì rollback cả hai.
+    with db.transaction():
+        db.insert_shipment(order)
+        if fail_after_order:
+            raise RuntimeError("Simulated mid-tx failure")
+        db.insert_outbox_event(
+            {
+                "id": event_id,
+                "aggregatetype": "Shipment",
+                "aggregateid": order["shipment_id"],
+                "type": event_type,
+                "payload": order,
+            }
+        )
+    return True
 
 
 def route_outbox_event(
@@ -139,8 +152,18 @@ def route_outbox_event(
         - Headers: {"event_id": outbox_record["id"], "event_type": outbox_record["type"]}
     """
     # TODO 3: Replace placeholder with broker.produce(...) call using Outbox Event Router rules.
-    _ = (outbox_record, topic_prefix)
-    return broker.produce("placeholder.topic", key="placeholder", value=None)
+    topic = f"{topic_prefix}.outbox.event.{outbox_record['aggregatetype']}"
+    # Key = aggregateid để mọi sự kiện của một vận đơn vào cùng partition (giữ thứ tự).
+    key = str(outbox_record["aggregateid"])
+    payload = outbox_record["payload"]
+    if isinstance(payload, str):
+        payload = json.loads(payload)
+    return broker.produce(
+        topic=topic,
+        key=key,
+        value=payload,
+        headers={"event_id": outbox_record["id"], "event_type": outbox_record["type"]},
+    )
 
 
 # =============================================================================
