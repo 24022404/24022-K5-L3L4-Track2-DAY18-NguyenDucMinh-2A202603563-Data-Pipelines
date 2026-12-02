@@ -1,20 +1,18 @@
 # Báo cáo cá nhân — Lab 18
 
-Đổi tên thành MSSV_HoTen.md. Thay hướng dẫn bằng phần trình bày của bạn; không dùng AI viết thay báo cáo hoặc tạo kết quả.
-
 ## 1. Thông tin
 
 - Họ và tên: Nguyễn Đức Minh
 - MSSV: 2A202603563
 - Lớp: L3-Track2
 - Repo bài nộp: ducminhnwork/K5-L3L4-Track2-DAY18-NguyenDucMinh-2A202603563-Data-Pipelines
-- Commit được nộp: (điền sau khi push: chạy `git rev-parse --short HEAD`)
+- Commit được nộp: a6fc067 (CP5, commit cuối của phần code)
 - Python, hệ điều hành và phiên bản dependency thực tế: Python 3.12, Windows, pytest 8.4.2
 
 ## 2. Tóm tắt cách làm
 
 
-Mô tả luồng CDC → outbox → sink, bốn lượt đối chứng crash/replay và các checkpoint đã hoàn thành của Lab 18. Nêu giới hạn mô phỏng SQLite/Kafka/WAL cục bộ.
+Luồng dữ liệu: bảng nguồn → WAL/CDC hoặc outbox → Kafka mô phỏng → sink (merge hoặc append). Đã hoàn thành CP1–CP5 (M1–M5), mỗi checkpoint một commit. Giới hạn: SQLite, Kafka và registry đều là mô phỏng cục bộ, không phải Postgres/Debezium/Kafka thật.
 
 ## 3. Kết quả và bằng chứng
 
