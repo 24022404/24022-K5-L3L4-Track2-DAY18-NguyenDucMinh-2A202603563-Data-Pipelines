@@ -194,8 +194,46 @@ def consume_batch_with_sink(
         6. Return number of processed messages.
     """
     # TODO 4: Replace placeholder with at-least-once consumer loop.
-    _ = (broker, topic, group_id, sink, crash_after_n)
-    return 0
+    messages = broker.poll_ordered_by_lsn(topic, group_id)
+    processed = 0
+    max_offset_by_partition: Dict[int, int] = {}
+
+    for msg in messages:
+        prev = max_offset_by_partition.get(msg.partition, -1)
+        max_offset_by_partition[msg.partition] = max(prev, msg.offset)
+
+        if msg.value is None:
+            # Tombstone: chỉ đếm, không đụng tới sink.
+            processed += 1
+        else:
+            op = msg.value["op"]
+            lsn = int(msg.value["lsn"])
+            if sink.mode == "merge":
+                if op in ("c", "u", "r"):
+                    a = msg.value["after"]
+                    sink.upsert_shipment(
+                        a["shipment_id"], a["depot_id"], a["cod_amount_vnd"], a["status"], lsn
+                    )
+                elif op == "d":
+                    before = msg.value.get("before") or {}
+                    sink.delete_shipment(before.get("shipment_id", msg.key), lsn)
+            elif sink.mode == "append":
+                if op in ("c", "u", "r"):
+                    a = msg.value["after"]
+                    sink.append_shipment(
+                        a["shipment_id"], a["depot_id"], a["cod_amount_vnd"], a["status"], lsn
+                    )
+                # op == "d": append-only sink không xóa được dòng cũ.
+            processed += 1
+
+        # Crash SAU khi ghi sink nhưng TRƯỚC khi commit offset (at-least-once).
+        if crash_after_n is not None and processed == crash_after_n:
+            raise SimulatedCrashError(f"Simulated consumer crash after {processed} messages")
+
+    # Chỉ commit khi cả batch xong; không commit trong finally.
+    for partition, highest_offset in max_offset_by_partition.items():
+        broker.commit_offset(topic, group_id, partition, highest_offset + 1)
+    return processed
 
 
 def run_crash_and_replay_proof(
@@ -227,23 +265,54 @@ def run_crash_and_replay_proof(
         - replay_extra_rows: int (append_count - append_baseline_count)
     """
     # TODO 5: Implement Golden Run vs. Merge Crash-Replay vs. Append Crash-Replay.
-    _ = (events_path, crash_after_n)
+    path = Path(events_path) if events_path is not None else RAW_DATA_DIR / "logix_cod_events.jsonl"
+    topic = "logix.public.cod_shipments"
+    group = "logix-cod-sink"
+
+    def load_broker() -> LocalKafkaBroker:
+        broker = LocalKafkaBroker()
+        broker.create_topic(topic, num_partitions=6)
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            broker.produce(topic, key=rec["key"], value=rec["value"])
+        return broker
+
+    def run(mode: str, crash: Optional[int]) -> CodSinkTable:
+        broker = load_broker()
+        sink = CodSinkTable(mode=mode)
+        if crash is None:
+            consume_batch_with_sink(broker, topic, group, sink, crash_after_n=None)
+        else:
+            try:
+                consume_batch_with_sink(broker, topic, group, sink, crash_after_n=crash)
+            except SimulatedCrashError:
+                # Offset chưa commit => replay lại từ đầu batch.
+                consume_batch_with_sink(broker, topic, group, sink, crash_after_n=None)
+        return sink
+
+    golden = run("merge", None)
+    merge = run("merge", crash_after_n)
+    append_base = run("append", None)
+    append = run("append", crash_after_n)
+
     return {
-        "golden_count": 0,
-        "golden_total_cod_vnd": 0,
-        "golden_sha256": "",
-        "merge_count": 0,
-        "merge_total_cod_vnd": 0,
-        "merge_sha256": "",
-        "merge_matches_golden": False,
-        "append_count": 0,
-        "append_total_cod_vnd": 0,
-        "append_sha256": "",
-        "append_corrupted": False,
-        "append_baseline_count": 0,
-        "append_baseline_total_cod_vnd": 0,
-        "append_baseline_sha256": "",
-        "replay_extra_rows": 0,
+        "golden_count": golden.row_count(),
+        "golden_total_cod_vnd": golden.total_cod_vnd(),
+        "golden_sha256": golden.sha256_checksum(),
+        "merge_count": merge.row_count(),
+        "merge_total_cod_vnd": merge.total_cod_vnd(),
+        "merge_sha256": merge.sha256_checksum(),
+        "merge_matches_golden": merge.sha256_checksum() == golden.sha256_checksum(),
+        "append_count": append.row_count(),
+        "append_total_cod_vnd": append.total_cod_vnd(),
+        "append_sha256": append.sha256_checksum(),
+        "append_corrupted": append.sha256_checksum() != golden.sha256_checksum(),
+        "append_baseline_count": append_base.row_count(),
+        "append_baseline_total_cod_vnd": append_base.total_cod_vnd(),
+        "append_baseline_sha256": append_base.sha256_checksum(),
+        "replay_extra_rows": append.row_count() - append_base.row_count(),
     }
 
 
